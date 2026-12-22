@@ -1539,13 +1539,17 @@ dz({id:'abd-abscess',n:'Áp xe ổ bụng',ref:['idsa-ciai-2010','sis-2017','sto
 
 /* ---------- Tổ chức theo hệ cơ quan (bệnh chính + mở rộng) ---------- */
 const ORGAN = [
- {id:'resp',n:'Nhiễm khuẩn hô hấp',s:'Viêm phổi, đợt cấp COPD, áp xe phổi',c:'#2f7fd1',dz:['cap','hap','vap','asp','copd','lung-abscess'],ext:['empyema','bronchiectasis']},
- {id:'skin',n:'Nhiễm khuẩn da và mô mềm',s:'Mô tế bào, quầng, áp xe, bàn chân ĐTĐ, hoại tử',c:'#e0663a',dz:['cellulitis','erysipelas','skin-abscess','dfi','nec-fasc'],ext:['wound','ssi','bite','pressure']},
- {id:'uro',n:'Nhiễm khuẩn tiết niệu',s:'Bàng quang, thận bể thận, phức tạp, ống thông',c:'#d49a00',dz:['cystitis','pyelo','cuti','cauti'],ext:['prostatitis','bsi-uro']},
- {id:'gi',n:'Tiêu hóa và ổ bụng',s:'Đường mật, túi mật, phúc mạc, áp xe, SBP, C. difficile',c:'#2f9e5f',dz:['cholangitis','cholecystitis','peritonitis','abd-abscess','sbp','cdiff'],ext:['appendicitis','ciai','liver-abscess','panc-necrosis','diarrhea']},
- {id:'cardio',n:'Nhiễm khuẩn tim mạch',s:'Viêm nội tâm mạc, thiết bị tạo nhịp, catheter',c:'#d6457a',dz:['ie-native','cied','clabsi'],ext:['ie-prosth','cied-pocket']},
- {id:'other',n:'Các nhóm nhiễm khuẩn khác',s:'Nhiễm khuẩn huyết, sốc, màng não, xương khớp, giảm bạch cầu',c:'#7059d6',dz:['bsi-unknown','septic-shock','meningitis','septic-arthritis','osteomyelitis','neutropenic'],ext:['bsi-resp','bsi-gi','bsi-skin','discitis','brain-abscess','sinusitis','otitis','dental']}
+ {id:'resp',n:'Nhiễm khuẩn hô hấp',s:'Viêm phổi cộng đồng, bệnh viện, thở máy, đợt cấp COPD',c:'#2f7fd1',dz:['cap','hap','vap','copd'],ext:[]},
+ {id:'skin',n:'Nhiễm khuẩn da và mô mềm',s:'Viêm mô bào, bàn chân ĐTĐ, vết mổ, loét tì đè',c:'#e0663a',dz:['cellulitis','dfi'],ext:['ssi','pressure']},
+ {id:'uro',n:'Nhiễm khuẩn tiết niệu',s:'Nhiễm khuẩn huyết từ tiết niệu, viêm bàng quang',c:'#d49a00',dz:['bsi-uro'],ext:['cystitis']},
+ {id:'gi',n:'Tiêu hóa và ổ bụng',s:'Đường mật, phúc mạc, SBP, tiêu chảy, túi mật, áp xe gan',c:'#2f9e5f',dz:['cholangitis','peritonitis','sbp','diarrhea'],ext:['cholecystitis','liver-abscess']},
+ {id:'cardio',n:'Nhiễm khuẩn tim mạch',s:'Viêm nội tâm mạc, thiết bị tạo nhịp',c:'#d6457a',dz:['ie-native','cied','ie-prosth','cied-pocket'],ext:[]},
+ {id:'other',n:'Các nhóm nhiễm khuẩn khác',s:'Nhiễm khuẩn huyết theo ổ nhiễm, sốc nhiễm khuẩn',c:'#7059d6',dz:['bsi-unknown','septic-shock','bsi-resp','bsi-gi','bsi-skin'],ext:[]}
 ];
+/* v4.5 – danh mục do BS Thiện chọn lại (22/12/2026): bài ẩn được chuyển sang DZ_HIDDEN, nội dung giữ nguyên trong file để bật lại khi cần */
+const ABX_HIDE=['asp','lung-abscess','empyema','bronchiectasis','erysipelas','skin-abscess','nec-fasc','wound','bite','pyelo','cuti','cauti','prostatitis','abd-abscess','cdiff','appendicitis','ciai','panc-necrosis','clabsi','meningitis','septic-arthritis','osteomyelitis','neutropenic','discitis','brain-abscess','sinusitis','otitis','dental'];
+const DZ_HIDDEN={};ABX_HIDE.forEach(id=>{if(DZ[id]){DZ_HIDDEN[id]=DZ[id];delete DZ[id];}});
+GROUPS.forEach(g=>{g.dz=g.dz.filter(id=>DZ[id]);});
 
 /* ---------- Chẩn đoán: triệu chứng, hình ảnh, phân biệt ---------- */
 const DX2 = {
@@ -1897,7 +1901,7 @@ function matrixHTML(){
  BSI_MATRIX.map(r=>{const d=DRUG_BY_ID[r.d];return '<tr><td data-l="Thuốc"><a class="dl" href="#drug-'+d.id+'">'+esc(d.n)+'</a></td><td data-l="Chỉ định">'+esc(r.ind)+'</td><td data-l="Liều">'+esc(r.dose)+'</td><td data-l="Phối hợp">'+linkify(r.combo)+'</td><td data-l="Xuống thang">'+esc(r.de)+'</td></tr>';}).join('')+'</tbody></table></div>'+
  '<div class="tw"><table class="rt"><thead><tr><th>Ổ nhiễm</th><th>Cộng đồng</th><th>Bệnh viện / nguy cơ đa kháng</th></tr></thead><tbody>'+
  [['Hô hấp','Ceftriaxone 2 g + azithromycin','Piperacillin/tazobactam hoặc cefepime ± vancomycin','bsi-resp'],['Tiết niệu','Ceftriaxone 2 g','Meropenem (ESBL) hoặc cefepime','bsi-uro'],['Ổ bụng/đường mật','Ceftriaxone + metronidazole','Piperacillin/tazobactam hoặc meropenem','bsi-gi'],['Da/mô mềm','Cefazolin; vancomycin nếu MRSA','Vancomycin + piperacillin/tazobactam','bsi-skin'],['Catheter','—','Vancomycin + cefepime/meropenem','clabsi'],['Không rõ ổ','Ceftriaxone (không sốc)','Meropenem ± vancomycin (sốc/MDR)','bsi-unknown']]
- .map(r=>'<tr><td data-l="Ổ nhiễm"><a href="#d-'+r[3]+'">'+r[0]+'</a></td><td data-l="Cộng đồng">'+linkify(r[1])+'</td><td data-l="Bệnh viện">'+linkify(r[2])+'</td></tr>').join('')+'</tbody></table></div>';
+ .map(r=>'<tr><td data-l="Ổ nhiễm">'+(DZ[r[3]]?'<a href="#d-'+r[3]+'">'+r[0]+'</a>':r[0])+'</td><td data-l="Cộng đồng">'+linkify(r[1])+'</td><td data-l="Bệnh viện">'+linkify(r[2])+'</td></tr>').join('')+'</tbody></table></div>';
 }
 
 /* ---------- BỆNH: 7 TAB ---------- */
@@ -2506,7 +2510,7 @@ function sources(){
  shell(h);
 }
 /* ================= v3: KHUNG ỨNG DỤNG 3 CỘT (theo khuôn Cardiology Clinical Pro) ================= */
-const EMER=['septic-shock','nec-fasc','meningitis','neutropenic','bsi-unknown','cholangitis'];
+const EMER=['septic-shock','bsi-unknown','cholangitis'].filter(id=>DZ[id]);
 const HIGH=['hap','vap','pyelo','cuti','ie-native','ie-prosth','cied','clabsi','peritonitis','abd-abscess','sbp','cholecystitis','brain-abscess','septic-arthritis','osteomyelitis','dfi','lung-abscess','empyema','bsi-resp','bsi-uro','bsi-gi','bsi-skin','cdiff','discitis','panc-necrosis','liver-abscess','appendicitis','ciai','cied-pocket'];
 const dotOf=id=>EMER.includes(id)?'red':HIGH.includes(id)?'orange':'blue';
 const EMTXT={'septic-shock':'Kháng sinh NGAY, lý tưởng trong 1 giờ; cấy máu trước nếu không làm chậm; dịch tinh thể cân bằng; noradrenalin đạt MAP ~65 mmHg; tìm và kiểm soát ổ nhiễm.','nec-fasc':'Hội chẩn ngoại khoa cắt lọc CẤP CỨU – không chờ hình ảnh; kháng sinh phổ rộng + clindamycin.','meningitis':'Cấy máu → dexamethasone + kháng sinh NGAY; không trì hoãn vì CT/chọc dò.','neutropenic':'Kháng sinh kháng Pseudomonas trong 60 phút từ khi nhận diện sốt.','bsi-unknown':'Nếu sốc hoặc khả năng nhiễm khuẩn huyết cao: kháng sinh trong 1 giờ, đánh giá ổ nhiễm.','cholangitis':'Độ III: hồi sức, kháng sinh ngay, dẫn lưu mật CẤP CỨU (ERCP/PTBD).'};
@@ -2712,7 +2716,7 @@ function tabAbx(id,c){
 }
 
 /* ================= v4: GIAO DIỆN ĐỒNG BỘ PHÂN HỆ NỘI TỔNG HỢP – THEME KHÁNG SINH (navy) ================= */
-const VER='4.4.0';
+const VER='4.5.0';
 const SV=(p,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const IC={
  menu:SV('<path d="M4 6h16M4 12h16M4 18h16"/>'),search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),x:SV('<path d="M18 6 6 18M6 6l12 12"/>'),
