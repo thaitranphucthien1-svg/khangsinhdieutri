@@ -313,7 +313,7 @@ h3{font-size:calc(17px*var(--fs))}
 .sp-sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 6px;border:0;background:var(--surface);text-align:left;color:var(--fg);font-size:calc(18px*var(--fs));font-weight:650;cursor:pointer;letter-spacing:-.01em}
 .sp-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c) 12%,var(--surface));color:var(--c);flex:none}.sp-ic svg.i{width:17px;height:17px}
 .sp-sh .nm{flex:1;min-width:0;line-height:1.25;font-size:calc(16.5px*var(--fs))}
-.sp-n{font-size:calc(12px*var(--fs));font-weight:600;min-width:24px;text-align:center;padding:1px 7px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.sp-sh .sp-n{font-size:calc(12px*var(--fs));font-weight:600;min-width:24px;text-align:center;padding:1px 7px;border-radius:999px;background:var(--surface2);color:var(--muted)}
 .sp-cv{color:var(--muted);display:inline-flex;transition:transform .2s}.sp-sec:not(.open) .sp-cv{transform:rotate(-90deg)}
 .sp-list{list-style:none;margin:0;padding:0 0 6px}
 .sp-sub{font-size:calc(12.5px*var(--fs));color:var(--muted);font-weight:600;padding:8px 10px 2px 16px}
@@ -617,6 +617,125 @@ details.lecs[open]>summary{border-bottom:1px solid var(--line)}
 .pxoi{padding:6px 0 6px 10px;border-left:3px solid var(--line);margin:6px 0}
 .pxoi.drug{border-left-color:var(--accent)}
 .pxoi .it{font-style:italic;color:var(--muted);font-size:calc(14px*var(--fs))}
+/* ========== v4.9 – độ mượt và giao diện ========== */
+:root{--sh:0 1px 2px rgba(23,36,52,.04),0 4px 14px rgba(23,36,52,.045);--ease:cubic-bezier(.2,.7,.2,1);--r:16px}
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+a,button,summary,label,select,input{touch-action:manipulation}
+/* phản hồi khi chạm */
+.dbtn,.dnow,.ibtn,.btn,.chip,.gpill,.relb,.row,.tbtn,.arft,.ftab,.seg button{transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .12s var(--ease)}
+.dbtn:active,.dnow:active,.ibtn:active,.btn:active,.chip:active,.gpill:active,.relb:active,.row:active,.tbtn:active,.arft:active,.ftab:active{transform:scale(.97)}
+@media (hover:none){
+ .dbtn:not(.on):hover{background:var(--surface2)}.relb:hover{background:var(--surface)}.tbtn:hover{background:rgba(255,255,255,.08)}.dnow:hover{filter:none}
+ .dbtn:not(.on):active{background:var(--surface3)}.relb:active,.row:active{background:var(--surface2)}
+}
+.view{animation:v49in .22s var(--ease)}
+@keyframes v49in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+details[open]>.lecb,details.acc[open]>.in,details.calc[open]>.cbx,details.more[open]>:not(summary){animation:v49in .2s var(--ease)}
+/* thanh trên, thanh nhóm */
+.top{background:linear-gradient(180deg,var(--navy),var(--navy2));box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 2px 10px rgba(12,24,38,.16)}
+.gpill:not(.on):not(.em) svg{color:var(--c,var(--muted))}
+.gbar{scroll-padding:0 14px}
+/* đầu bài */
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 55%,var(--surface)),var(--surface) 120px)}
+.card.page>a.btn:first-child{min-height:38px;border:0;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;padding:0 14px 0 10px;border-radius:999px}
+.card.page>a.btn:first-child+h1,.card.page>a.btn:first-child+.eyebrow{margin-top:14px}
+.eyebrow{color:var(--accent-ink)}
+.dnow{background-image:linear-gradient(135deg,#C93A2D,#A81D14);box-shadow:0 4px 14px rgba(180,35,24,.22);line-height:1.3;padding-top:9px;padding-bottom:9px}
+:root[data-theme="dark"] .dnow{background-image:linear-gradient(135deg,#A9382F,#8C231C);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dnow{background-image:linear-gradient(135deg,#A9382F,#8C231C);box-shadow:none}}
+.dbtn{border-radius:14px}
+.dbtn:last-child:nth-child(odd){grid-column:span 2}
+@media (min-width:900px){.dbtn:last-child:nth-child(odd){grid-column:auto}.dgrid:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* thanh chức năng dính khi cuộn (điện thoại, máy tính bảng) */
+.ftabs{display:none}
+@media (max-width:900px){
+ .ftabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:sticky;top:calc(var(--toph) + var(--gbh) - 1px);z-index:29;margin:0 -10px;padding:7px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+ .ftabs::-webkit-scrollbar{display:none}
+}
+.ftab{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 13px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:calc(14.5px*var(--fs));font-weight:550;white-space:nowrap}
+.ftab.on{background:var(--navy);color:#fff;font-weight:650}
+.ftab.pt{color:var(--crit)}.ftab.pt.on{background:#B42318!important;color:#fff!important}
+@media (max-width:900px){.cgrp{scroll-margin-top:calc(var(--toph) + var(--gbh) + 66px)}}
+:root[data-theme="dark"] .ftab.on{background:var(--accent);color:var(--accent-fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ftab.on{background:var(--accent);color:var(--accent-fg)}}
+/* nhóm bài ở trang chủ */
+.relb{border-top-width:1px;border-top-color:var(--line);border-radius:14px;padding:14px}
+.relb.em{border-top-color:var(--line);padding-left:18px;background:linear-gradient(var(--crit),var(--crit)) left/4px 100% no-repeat,var(--surface)}
+.relb.gi{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;column-gap:12px;align-items:center}
+.relb.gi>*{grid-column:2}
+.relb.gi .gic{grid-column:1;grid-row:1/span 3;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+.relb.gi .gic svg.i{width:23px;height:23px}
+.relb.gi>svg{grid-column:3;grid-row:1/span 3;color:var(--muted);opacity:.7}
+/* thư viện thuốc, ô chọn */
+input[type=checkbox].cbx,.ck input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;padding:0;border:2px solid var(--line2);border-radius:8px;background:var(--surface) center/16px no-repeat;cursor:pointer;transition:background-color .15s,border-color .15s}
+input[type=checkbox].cbx:checked,.ck input[type=checkbox]:checked{background-color:#2E5C8A;border-color:#2E5C8A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.list .row{border-radius:14px}
+/* biểu mẫu */
+.fld select,.main select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8a9c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:18px}
+.fld input,.fld select{color:var(--fg);transition:border-color .15s,box-shadow .15s}
+.fld input:not([type=range]):focus,.fld select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.main input[type=range]{appearance:none;-webkit-appearance:none;background:transparent}
+.main input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:var(--surface3)}
+.main input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:var(--surface3)}
+.main input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(20,35,52,.22)}
+.main input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+@media (max-width:640px){.form.pf{grid-template-columns:repeat(2,minmax(0,1fr))}.form.pf>.fld:has(input[type=range]),.form.pf>.fld:has(#pmode),.form.pf>.fld:has(#pl),.form.pf>.fld:has(#pc),.form.pf>.fld:has(#pe),.form.pf>.ck,.form.pf>.fld:has(#ps){grid-column:1/-1}}
+/* tiêu đề có biểu tượng trong thẻ */
+.card h3:has(>svg.i),.card h2:has(>svg.i){display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.card h3>svg.i{color:var(--accent)}
+.card.page>.card,.card.page>details.card{margin-top:12px}
+.fld+.fld{margin-top:0}
+.chips+.fld{margin-top:10px}
+/* mục gập */
+details.acc>summary,details.lecs>summary{transition:background-color .15s}
+details.acc>summary::after{content:"";float:none;margin-left:auto}
+details.acc>summary{display:flex;align-items:center}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after,details.acc[open]>summary::after,details.lecs>summary::after,details.lecs[open]>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 5px 0 auto;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s var(--ease);opacity:.8}
+details.acc[open]>summary::after,details.lecs[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+details.lecs{border-radius:14px}
+details.lecs[open]{box-shadow:var(--sh)}
+.lecn{background:var(--accent-soft);color:var(--accent-ink);font-variant-numeric:tabular-nums}
+details.lecs[open] .lecn{background:var(--accent);color:var(--accent-fg)}
+/* bảng phổ kháng khuẩn */
+.sd{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;border:2px solid var(--ok);background:var(--ok)}
+.sd.m{border-color:var(--hi);background:linear-gradient(90deg,var(--hi) 50%,transparent 50%)}
+.sd.n{border:0;border-radius:2px;width:10px;height:2px;background:var(--line2);vertical-align:4px;margin:0 3px}
+table.spec td{vertical-align:middle}
+table.spec td.sp-n{background:none;border-radius:0;min-width:0;padding:inherit}
+table.spec td.sp-m{background:color-mix(in srgb,var(--hi-bg) 60%,transparent)}
+.minispec span{color:var(--fg)}.minispec .sp-n{color:var(--muted);background:none;padding:0;font-weight:400;text-align:left}
+table.spec.big th:first-child,table.spec.big tr:not(.grp) td:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}
+table.spec.big th:first-child{background:var(--surface2)}
+@media (max-width:640px){table.spec.big td:first-child{white-space:normal;min-width:128px;max-width:150px}}
+/* danh mục */
+.sp-seg button{font-size:calc(12px*var(--fs));padding:0 2px;letter-spacing:-.01em}
+.sp-seg{gap:0}
+.side{transition:transform .28s var(--ease)}
+.scrim.on{animation:v49fade .2s}
+@keyframes v49fade{from{opacity:0}}
+/* bảng thuốc: trượt từ dưới lên trên điện thoại */
+html.mlock,html.mlock body{overflow:hidden}
+.modal .box{overscroll-behavior:contain;outline:0}
+.modal.on{animation:v49fade .18s}
+.modal.on .box{animation:v49in .24s var(--ease)}
+.modal .mh{position:sticky;top:0;z-index:2;background:var(--surface);margin:-14px -14px 8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+@media (max-width:699px){
+ .modal{padding:0;overflow:hidden}
+ .modal .box{width:100%;max-height:min(88vh,88dvh);border-radius:20px 20px 0 0;background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
+ .modal .box>.card{border:0;border-radius:0;box-shadow:none}
+ .modal.on .box{animation:v49up .3s var(--ease)}
+}
+@keyframes v49up{from{transform:translateY(100%)}to{transform:none}}
+/* thông báo */
+.toast{border-radius:999px;padding:11px 18px;box-shadow:0 8px 24px rgba(12,24,38,.28);z-index:90;font-weight:500;animation:v49toast .24s var(--ease)}
+@keyframes v49toast{from{opacity:0;transform:translate(-50%,12px)}}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;z-index:85;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--surface);color:var(--fg);border:1px solid var(--line);box-shadow:0 12px 34px rgba(12,24,38,.28);animation:v49in .25s var(--ease)}
+.upd span{flex:1;font-size:calc(14.5px*var(--fs))}
+.upd button.x{border:0;background:none;color:var(--muted);min-width:40px;min-height:40px;font-size:18px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.ftabs,.upd{display:none!important}.hero{background:none}}
 </style>
 </head>
 <body>
@@ -2222,18 +2341,20 @@ function drugs(){
  $('#cmpClr').onclick=()=>{cmpSel=[];store.set('cmp',cmpSel);drugs();};
 }
 const FLN={qt:'Kéo dài QT',neph:'Độc thận',oto:'Độc tai',hep:'Độc gan / đào thải mật',anticoag:'Tương tác chống đông',cdiff:'Nguy cơ C. difficile cao',seiz:'Co giật',neuro:'Độc thần kinh',myelo:'Ức chế tủy',sero:'Hội chứng serotonin',hyperk:'Tăng kali',glyc:'Rối loạn đường huyết',fq:'Cảnh báo FQ (gân, thần kinh, ĐM chủ)',nm:'Ức chế thần kinh cơ',myop:'Bệnh cơ (CPK)',pulm:'Độc phổi',photo:'Nhạy cảm ánh sáng',rm:'Hội chứng người đỏ',lactic:'Nhiễm toan lactic',pancreatitis:'Viêm tụy',ddi:'Tương tác CYP3A4 mạnh'};
-const specCell=v=>v==='+'?'<td class="sp-y" title="Có tác dụng">●</td>':v==='±'?'<td class="sp-m" title="Thay đổi / một phần">◐</td>':'<td class="sp-n" title="Không">–</td>';
+const sdot=v=>v==='+'?'<i class="sd" role="img" aria-label="Có tác dụng"></i>':v==='±'?'<i class="sd m" role="img" aria-label="Thay đổi hoặc một phần"></i>':'<i class="sd n" role="img" aria-label="Không"></i>';
+const specCell=v=>'<td class="'+(v==='+'?'sp-y':v==='±'?'sp-m':'sp-n')+'">'+sdot(v)+'</td>';
+const crR=b=>b[1]>=9999?(b[0]>0?'≥'+b[0]:'mọi mức'):b[0]>0?b[0]+'–'+b[1]:'<'+b[1];
 function drug(id){
  const d=DRUG_BY_ID[id];if(!d)return notFound();
  const x=DRUGX[id]||{};const fl=d.fl.filter(f=>FLN[f]);const cl=CLASSES.find(c=>c[2].includes(id));
- let h='<a class="btn" href="#drugs">'+ICON.back+' Thư viện kháng sinh</a><div class="eyebrow">'+esc(cl?cl[1]:d.cls)+' · '+esc(d.cls)+'</div><h1>'+esc(d.n)+'</h1><div class="chips"><span class="badge aw-'+d.aw+'">WHO AWaRe: '+AWN[d.aw]+'</span><span class="badge">'+esc(d.route)+'</span>'+fl.map(f=>'<span class="badge '+(['qt','neph','anticoag'].includes(f)?'b-crit':'b-warn')+'">'+FLN[f]+'</span>').join('')+'</div>';
+ let h='<a class="btn" href="#drugs">'+ICON.back+' Thư viện kháng sinh</a><div class="eyebrow">'+esc(cl&&!norm(d.cls).startsWith(norm(cl[1]).slice(0,8))?cl[1]+' · '+d.cls:d.cls)+'</div><h1>'+esc(d.n)+'</h1><div class="chips"><span class="badge aw-'+d.aw+'">WHO AWaRe: '+AWN[d.aw]+'</span><span class="badge">'+esc(d.route)+'</span>'+fl.map(f=>'<span class="badge '+(['qt','neph','anticoag'].includes(f)?'b-crit':'b-warn')+'">'+FLN[f]+'</span>').join('')+'</div>';
  h+='<div class="actions"><a class="btn pri" href="#dose-'+id+'">Tính liều</a>'+(d.inf?'<a class="btn" href="#prep-'+id+'">Pha & truyền</a>':'')+'</div>'+(d.inf?'<div class="hrow">'+pxBtnHTML(id)+'</div>':'');
  h+=warnHTML(warnings([id]));
  const sp=SPEC[id];if(sp)h+='<div class="tw"><table class="spec"><thead><tr>'+SPEC_ORG.map(o=>'<th>'+o+'</th>').join('')+'</tr></thead><tbody><tr>'+sp.split('').map(specCell).join('')+'</tr></tbody></table></div>';
  const pg=x.pg?PG_TXT[x.pg]:null;
  const sec=[['Phổ kháng khuẩn',bullets(d.sp)],['Chỉ định',bullets(d.ind)],['Liều dùng','<div class="cards"><div class="ic k-pref"><div class="ich">Liều thông thường</div>'+esc(d.dose)+'</div><div class="ic k-caut"><div class="ich">Nhiễm trùng nặng</div>'+esc(d.sev)+'</div><div class="ic k-ref"><div class="ich">Tối đa</div>'+esc(d.max)+'</div></div>'],
- ['Cách pha và truyền',d.inf?pxBtnHTML(id)+'<div class="tw"><table class="rt"><tbody><tr><td data-l="Dung môi">'+esc(d.inf.recon)+'</td></tr><tr><td data-l="Dịch pha">'+esc(d.inf.dils)+'</td></tr><tr><td data-l="Thời gian truyền">'+d.inf.t+' phút'+(d.inf.maxRate?' (≤'+d.inf.maxRate+' mg/phút)':'')+'</td></tr><tr><td data-l="Truyền kéo dài">'+esc(d.inf.ext)+'</td></tr><tr><td data-l="Ổn định">'+esc(d.inf.stab)+'</td></tr><tr><td data-l="Tương kỵ">'+esc(d.inf.inc)+'</td></tr>'+(d.inf.note?'<tr><td data-l="Ghi chú">'+esc(d.inf.note)+'</td></tr>':'')+'</tbody></table></div>':'<p class="mt0">'+esc(d.prep)+'</p>'],
- ['Hiệu chỉnh liều','<div class="tw"><table><thead><tr><th>CrCl (mL/phút)</th><th>Liều</th></tr></thead><tbody>'+d.renal.map(b=>'<tr><td class="num">'+(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+'</td><td>'+esc(b[2])+'</td></tr>').join('')+'<tr><td>Lọc máu ngắt quãng</td><td>'+esc(d.hd)+'</td></tr><tr><td>Lọc máu liên tục</td><td>'+esc(d.crrt)+'</td></tr><tr><td>Suy gan</td><td>'+esc(x.hp||'Chưa có dữ liệu đáng tin cậy')+'</td></tr></tbody></table></div><p class="mt0"><b>Theo dõi nồng độ (TDM):</b> '+esc(d.tdm)+'</p>'],
+ [d.inf||/TM/.test(d.route)?'Cách pha và truyền':'Cách dùng',d.inf?pxBtnHTML(id)+'<div class="tw"><table class="rt"><tbody><tr><td data-l="Dung môi">'+esc(d.inf.recon)+'</td></tr><tr><td data-l="Dịch pha">'+esc(d.inf.dils)+'</td></tr><tr><td data-l="Thời gian truyền">'+d.inf.t+' phút'+(d.inf.maxRate?' (≤'+d.inf.maxRate+' mg/phút)':'')+'</td></tr><tr><td data-l="Truyền kéo dài">'+esc(d.inf.ext)+'</td></tr><tr><td data-l="Ổn định">'+esc(d.inf.stab)+'</td></tr><tr><td data-l="Tương kỵ">'+esc(d.inf.inc)+'</td></tr>'+(d.inf.note?'<tr><td data-l="Ghi chú">'+esc(d.inf.note)+'</td></tr>':'')+'</tbody></table></div>':'<p class="mt0">'+esc(d.prep)+'</p>'],
+ ['Hiệu chỉnh liều','<div class="tw"><table><thead><tr><th>CrCl (mL/phút)</th><th>Liều</th></tr></thead><tbody>'+d.renal.map(b=>'<tr><td class="num">'+esc(crR(b))+'</td><td>'+esc(b[2])+'</td></tr>').join('')+'<tr><td>Lọc máu ngắt quãng</td><td>'+esc(d.hd)+'</td></tr><tr><td>Lọc máu liên tục</td><td>'+esc(d.crrt)+'</td></tr><tr><td>Suy gan</td><td>'+esc(x.hp||'Chưa có dữ liệu đáng tin cậy')+'</td></tr></tbody></table></div><p class="mt0"><b>Theo dõi nồng độ (TDM):</b> '+esc(d.tdm)+'</p>'],
  ['Chống chỉ định',bullets(d.ci)],['Tác dụng phụ',bullets(d.ae)],['Tương tác thuốc',bullets(d.ix)],['Khả năng thấm vào các mô',bullets(x.pen||'Chưa có dữ liệu.')],
  ['Lưu ý khi sử dụng',(pg?'<div class="alert '+(x.pg==='x'?'crit':x.pg==='c'?'warn':'ok')+'"><b>Thai kỳ: '+pg[0]+'.</b> '+pg[1]+(PG_NOTE[id]?' '+PG_NOTE[id]:'')+'</div>':'')+(fl.length?'<p class="mt0">Cảnh báo: '+fl.map(f=>FLN[f]).join(', ')+'.</p>':'')]];
  h+=sec.map((s,i)=>'<details class="acc"'+(i<3||S.mode==='deep'?' open':'')+'><summary>'+esc(s[0])+'</summary><div class="in">'+s[1]+'</div></details>').join('');
@@ -2241,15 +2362,15 @@ function drug(id){
  shell(h);
 }
 function spectrum(){
- let h='<a class="btn" href="#drugs">'+ICON.back+' Thư viện kháng sinh</a><h1>So sánh phổ kháng khuẩn</h1><p class="sub">● có tác dụng · ◐ thay đổi/một phần (phụ thuộc kháng sinh đồ) · – không. Phổ trên lý thuyết; quyết định dựa vào kháng sinh đồ địa phương.</p><div class="tw"><table class="spec big"><thead><tr><th>Thuốc</th><th>AWaRe</th>'+SPEC_ORG.map(o=>'<th>'+o+'</th>').join('')+'</tr></thead><tbody>'+
- CLASSES.map(cl=>'<tr class="grp"><td colspan="'+(SPEC_ORG.length+2)+'">'+esc(cl[1])+'</td></tr>'+cl[2].map(i=>{const d=DRUG_BY_ID[i];return '<tr><td><a class="dl" href="#drug-'+i+'">'+esc(d.n)+'</a></td><td><span class="badge aw-'+d.aw+'">'+d.aw+'</span></td>'+(SPEC[i]||'----------').split('').map(specCell).join('')+'</tr>';}).join('')).join('')+'</tbody></table></div>';
+ let h='<a class="btn" href="#drugs">'+ICON.back+' Thư viện kháng sinh</a><h1>So sánh phổ kháng khuẩn</h1><p class="sub"><i class="sd"></i> có tác dụng · <i class="sd m"></i> thay đổi/một phần (phụ thuộc kháng sinh đồ) · <i class="sd n"></i> không. Phổ trên lý thuyết; quyết định dựa vào kháng sinh đồ địa phương.</p><div class="tw"><table class="spec big"><thead><tr><th>Thuốc</th><th>AWaRe</th>'+SPEC_ORG.map(o=>'<th>'+o+'</th>').join('')+'</tr></thead><tbody>'+
+ CLASSES.map(cl=>'<tr class="grp"><td colspan="'+(SPEC_ORG.length+2)+'">'+esc(cl[1])+'</td></tr>'+cl[2].map(i=>{const d=DRUG_BY_ID[i];return '<tr><td><a class="dl" href="#drug-'+i+'">'+esc(d.n).replace(/\//g,'/<wbr>')+'</a></td><td><span class="badge aw-'+d.aw+'">'+d.aw+'</span></td>'+(SPEC[i]||'----------').split('').map(specCell).join('')+'</tr>';}).join('')).join('')+'</tbody></table></div>';
  shell(h);
 }
 function compare(){
  const ds=cmpSel.map(i=>DRUG_BY_ID[i]).filter(Boolean);
  let h='<a class="btn" href="#drugs">'+ICON.back+' Thư viện kháng sinh</a><h1>So sánh kháng sinh</h1>';
  if(ds.length<2){h+='<p class="sub">Chọn ít nhất 2 kháng sinh. Gợi ý nhanh:</p><div class="chips" id="cg">'+[['ceftriaxone','cefepime','piptazo','meropenem'],['vancomycin','teicoplanin','linezolid','daptomycin'],['ciprofloxacin','levofloxacin','moxifloxacin'],['gentamicin','amikacin','colistin']].map(g=>'<button class="chip" data-g="'+g.join(',')+'">'+g.map(x=>DRUG_BY_ID[x].n).join(' · ')+'</button>').join('')+'</div>';shell(h);$('#cg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){cmpSel=b.dataset.g.split(',');store.set('cmp',cmpSel);compare();}};return;}
- const R=[['Nhóm',d=>esc(d.cls)],['AWaRe',d=>AWN[d.aw]],['Phổ',d=>'<div class="minispec">'+(SPEC[d.id]||'').split('').map((v,i)=>'<span class="'+(v==='+'?'sp-y':v==='±'?'sp-m':'sp-n')+'">'+(v==='+'?'●':v==='±'?'◐':'–')+' '+SPEC_ORG[i]+'</span>').join('')+'</div>'],['Liều thường',d=>esc(d.dose)],['Liều nặng',d=>esc(d.sev)],['Suy thận',d=>esc(d.renal.map(b=>(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+': '+b[2]).join(' | '))],['Thấm mô',d=>esc((DRUGX[d.id]||{}).pen||'—')],['Thai kỳ',d=>esc(((DRUGX[d.id]||{}).pg&&PG_TXT[DRUGX[d.id].pg][0])||'—')],['TDM',d=>esc(d.tdm)],['Cảnh báo',d=>esc(d.fl.filter(f=>FLN[f]).map(f=>FLN[f]).join(', ')||'—')]];
+ const R=[['Nhóm',d=>esc(d.cls)],['AWaRe',d=>AWN[d.aw]],['Phổ',d=>'<div class="minispec">'+(SPEC[d.id]||'').split('').map((v,i)=>'<span class="'+(v==='+'?'sp-y':v==='±'?'sp-m':'sp-n')+'">'+sdot(v)+' '+SPEC_ORG[i]+'</span>').join('')+'</div>'],['Liều thường',d=>esc(d.dose)],['Liều nặng',d=>esc(d.sev)],['Suy thận',d=>esc(d.renal.map(b=>crR(b)+': '+b[2]).join(' | '))],['Thấm mô',d=>esc((DRUGX[d.id]||{}).pen||'—')],['Thai kỳ',d=>esc(((DRUGX[d.id]||{}).pg&&PG_TXT[DRUGX[d.id].pg][0])||'—')],['TDM',d=>esc(d.tdm)],['Cảnh báo',d=>esc(d.fl.filter(f=>FLN[f]).map(f=>FLN[f]).join(', ')||'—')]];
  h+='<div class="actions"><button class="btn" id="cc">Chọn lại</button></div><div class="tw"><table><thead><tr><th></th>'+ds.map(d=>'<th><a href="#drug-'+d.id+'">'+esc(d.n)+'</a></th>').join('')+'</tr></thead><tbody>'+R.map(r=>'<tr><th>'+r[0]+'</th>'+ds.map(d=>'<td style="min-width:200px">'+r[1](d)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  shell(h);$('#cc').onclick=()=>{location.hash='drugs';};
 }
@@ -2301,8 +2422,8 @@ function doseCalc(d,r){
   else if(cl!=null){let m=Math.min(360,2.5*(1.5*cl+30));o.push(['Duy trì','≈'+fmt(m)+' mg CBA/ngày (≈'+fmt(m/33,1)+' MIU/ngày), chia mỗi 12 giờ = '+fmt(m/2)+' mg CBA (≈'+fmt(m/66,1)+' MIU) mỗi 12 giờ','Css 2,5 × (1,5 × CrCl + 30); tối đa 360 mg CBA/ngày; bắt đầu 12–24 giờ sau liều nạp.']);}
   return o;
  }
- if(c.load&&r.w>0){const lw=r.w;let a=c.load.kg[0]*lw,b=c.load.kg[1]*lw;if(c.load.max){a=Math.min(a,c.load.max);b=Math.min(b,c.load.max);}o.push(['Liều nạp',rng(a,b,c.load.unit,round)+(c.load.note?' '+c.load.note:''),c.load.kg.join('–')+' mg/kg × cân nặng thực'+(c.load.max?'; tối đa '+fmt(c.load.max)+' mg':'')]);}
- if(c.maint&&wBasis>0){o.push(['Liều theo kg',rng(c.maint.kg[0]*wBasis,c.maint.kg[1]*wBasis,c.maint.unit,round)+' '+c.maint.int,c.maint.kg.join('–')+' mg/kg × '+wLbl]);}
+ if(c.load&&r.w>0){const lw=r.w;let a=c.load.kg[0]*lw,b=c.load.kg[1]*lw;if(c.load.max){a=Math.min(a,c.load.max);b=Math.min(b,c.load.max);}o.push(['Liều nạp',rng(a,b,c.load.unit,round)+(c.load.note?' '+c.load.note:''),c.load.kg.map(x=>fmt(x,2)).join('–')+' mg/kg × cân nặng thực'+(c.load.max?'; tối đa '+fmt(c.load.max)+' mg':'')]);}
+ if(c.maint&&wBasis>0){o.push(['Liều theo kg',rng(c.maint.kg[0]*wBasis,c.maint.kg[1]*wBasis,c.maint.unit,round)+' '+c.maint.int,c.maint.kg.map(x=>fmt(x,2)).join('–')+' mg/kg × '+wLbl]);}
  return o;
 }
 function dose(pre){
@@ -2323,7 +2444,7 @@ function dose(pre){
   const cl=S.pt.mode==='crrt'?r.crrtCl:r.crcl;
   if(S.pt.mode==='hd')rows.push(['Lọc máu ngắt quãng',dialText(d,'hd')||NODIAL,dialText(d,'hd')?'Ưu tiên cho liều sau buổi lọc':'Không tự chuyển sang liều theo CrCl – tham vấn dược sĩ lâm sàng','caut']);
   else if(S.pt.mode==='crrt'){rows.push(['Lọc máu liên tục',dialText(d,'crrt')||NODIAL,dialText(d,'crrt')?'Theo tài liệu tham khảo':'Không tự chuyển sang liều theo CrCl – tham vấn dược sĩ lâm sàng','caut']);}
-  else if(cl!=null){const b=band(d,cl);rows.push(['Liều theo chức năng thận (CrCl '+fmt(cl,0)+')',b[2],'Khoảng CrCl '+(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+' mL/phút'+(S.pt.unstable?' – AKI: CrCl không tin cậy':''),b===d.renal[0]?'pref':'caut']);}
+  else if(cl!=null){const b=band(d,cl);rows.push(['Liều theo chức năng thận (CrCl '+fmt(cl,0)+')',b[2],(crR(b)==='mọi mức'?'Mọi mức CrCl':'Khoảng CrCl '+crR(b)+' mL/phút')+(S.pt.unstable?' – AKI: CrCl không tin cậy':''),b===d.renal[0]?'pref':'caut']);}
   else rows.push(['Liều theo chức năng thận','Chưa đủ thông số (cần tuổi, cân nặng, creatinin hoặc CrCl). Không tự giả định chức năng thận.','','crit']);
   const hp=(DRUGX[d.id]||{}).hp;rows.push(['Suy gan',hp||'Chưa có dữ liệu đáng tin cậy',S.pt.liver&&S.pt.liver!=='u'?'Chức năng gan: '+({n:'bình thường',a:'Child-Pugh A',b:'Child-Pugh B',c:'Child-Pugh C'})[S.pt.liver]:'Chưa đánh giá chức năng gan',(['b','c'].includes(S.pt.liver)&&hp&&!/^Không cần/.test(hp))?'caut':'ref']);
   rows.push(['Theo dõi nồng độ thuốc (TDM)',d.tdm,'','ref']);
@@ -2665,7 +2786,7 @@ function _v3_renderSide(){
  const s=document.querySelector('.side');if(!s)return;
  if(S.sideDrug&&DRUG_BY_ID[S.sideDrug]){const d=DRUG_BY_ID[S.sideDrug];const x=DRUGX[d.id]||{};const w=warnings([d.id]);
   s.innerHTML='<div class="sp-h"><h3>'+esc(d.n)+'</h3><div><button class="ib" data-closedrug="1">Đóng</button> <button class="ib sclose" data-sclose="1">✕</button></div></div><div class="chips"><span class="badge aw-'+d.aw+'">'+AWN[d.aw]+'</span><span class="badge">'+esc(d.cls)+'</span></div>'+warnHTML(w)+
-  '<dl class="kv"><dt>Liều thường</dt><dd>'+esc(d.dose)+'</dd><dt>Nhiễm trùng nặng</dt><dd>'+esc(d.sev)+'</dd><dt>Tối đa</dt><dd>'+esc(d.max)+'</dd><dt>Suy thận</dt><dd>'+d.renal.map(b=>'<div>'+(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+': '+esc(b[2])+'</div>').join('')+'</dd><dt>Lọc máu</dt><dd>'+esc(d.hd)+'</dd><dt>CRRT</dt><dd>'+esc(d.crrt)+'</dd><dt>Suy gan</dt><dd>'+esc(x.hp||'Chưa có dữ liệu')+'</dd><dt>Pha truyền</dt><dd>'+(d.inf?esc(d.inf.dils)+'; '+d.inf.t+' phút':esc(d.prep))+'</dd><dt>TDM</dt><dd>'+esc(d.tdm)+'</dd><dt>Thai kỳ</dt><dd>'+esc(x.pg?PG_TXT[x.pg][0]:'—')+'</dd><dt>Chống chỉ định</dt><dd>'+esc(d.ci)+'</dd><dt>Tương tác</dt><dd>'+esc(d.ix)+'</dd></dl>'+
+  '<dl class="kv"><dt>Liều thường</dt><dd>'+esc(d.dose)+'</dd><dt>Nhiễm trùng nặng</dt><dd>'+esc(d.sev)+'</dd><dt>Tối đa</dt><dd>'+esc(d.max)+'</dd><dt>Suy thận</dt><dd>'+d.renal.map(b=>'<div>'+esc(crR(b))+': '+esc(b[2])+'</div>').join('')+'</dd><dt>Lọc máu</dt><dd>'+esc(d.hd)+'</dd><dt>CRRT</dt><dd>'+esc(d.crrt)+'</dd><dt>Suy gan</dt><dd>'+esc(x.hp||'Chưa có dữ liệu')+'</dd><dt>'+(d.inf||/TM/.test(d.route)?'Pha truyền':'Cách dùng')+'</dt><dd>'+(d.inf?esc(d.inf.dils)+'; '+d.inf.t+' phút':esc(d.prep))+'</dd><dt>TDM</dt><dd>'+esc(d.tdm)+'</dd><dt>Thai kỳ</dt><dd>'+esc(x.pg?PG_TXT[x.pg][0]:'—')+'</dd><dt>Chống chỉ định</dt><dd>'+esc(d.ci)+'</dd><dt>Tương tác</dt><dd>'+esc(d.ix)+'</dd></dl>'+
   '<div class="actions"><a class="btn pri" href="#drug-'+d.id+'">Chuyên khảo đầy đủ</a><a class="btn" href="#dose-'+d.id+'">Tính liều</a>'+(d.inf?'<a class="btn" href="#prep-'+d.id+'">Pha</a>':'')+'</div>';return;}
  const r=ptCalc();const a=S.ans;const on=FLT.filter(f=>fOn(f[0])).map(f=>f[1]);
  const any=S.pt.w!==''||S.pt.age!==''||S.pt.scr!==''||on.length;
@@ -2804,7 +2925,7 @@ function tabAbx(id,c){
 }
 
 /* ================= v4: GIAO DIỆN ĐỒNG BỘ PHÂN HỆ NỘI TỔNG HỢP – THEME KHÁNG SINH (navy) ================= */
-const VER='4.8.0';
+const VER='4.9.0';
 const SV=(p,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const IC={
  menu:SV('<path d="M4 6h16M4 12h16M4 18h16"/>'),search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),x:SV('<path d="M18 6 6 18M6 6l12 12"/>'),
@@ -2876,7 +2997,7 @@ function closeModal(){const m=$('#modal');if(m)m.classList.remove('on');}
 function openDrug(id){S.sideDrug=id;if(innerWidth>=1200&&!S.rightHide){renderSide();const c=$('#rp .dcard');if(c)c.scrollIntoView({block:'nearest'});return;}$('#mbox').innerHTML=drugCard(id,true);$('#modal').classList.add('on');}
 function drugCard(id,modal){const d=DRUG_BY_ID[id];if(!d)return '';const x=DRUGX[d.id]||{};const w=warnings([d.id]);
  return '<div class="card dcard"><div class="mh"><h3>'+IC.pill+esc(d.n)+'</h3><button class="ibtn sm" '+(modal?'data-mclose="1"':'data-closedrug="1"')+' aria-label="Đóng">'+IC.x+'</button></div><div class="stsum"><span class="tagx">'+esc(d.cls)+'</span><span class="tagx aw'+d.aw+'">WHO AWaRe: '+AWN[d.aw]+'</span></div>'+warnHTML(w)+
- '<dl class="dxl"><dt>Liều thường</dt><dd>'+esc(d.dose)+'</dd><dt>Nhiễm trùng nặng</dt><dd>'+esc(d.sev)+'</dd><dt>Tối đa</dt><dd>'+esc(d.max)+'</dd><dt>Suy thận</dt><dd>'+d.renal.map(b=>'<div>CrCl '+(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+': '+esc(b[2])+'</div>').join('')+'</dd><dt>Lọc máu</dt><dd>'+esc(d.hd)+'</dd><dt>CRRT</dt><dd>'+esc(d.crrt)+'</dd><dt>Suy gan</dt><dd>'+esc(x.hp||'Chưa có dữ liệu')+'</dd><dt>Pha truyền</dt><dd>'+(d.inf?esc(d.inf.dils)+'; '+d.inf.t+' phút':esc(d.prep))+'</dd><dt>TDM</dt><dd>'+esc(d.tdm)+'</dd><dt>Thai kỳ</dt><dd>'+esc(x.pg?PG_TXT[x.pg][0]:'—')+'</dd><dt>Chống chỉ định</dt><dd class="d">'+esc(d.ci)+'</dd><dt>Tương tác</dt><dd>'+esc(d.ix)+'</dd></dl>'+
+ '<dl class="dxl"><dt>Liều thường</dt><dd>'+esc(d.dose)+'</dd><dt>Nhiễm trùng nặng</dt><dd>'+esc(d.sev)+'</dd><dt>Tối đa</dt><dd>'+esc(d.max)+'</dd><dt>Suy thận</dt><dd>'+d.renal.map(b=>'<div>CrCl '+esc(crR(b))+': '+esc(b[2])+'</div>').join('')+'</dd><dt>Lọc máu</dt><dd>'+esc(d.hd)+'</dd><dt>CRRT</dt><dd>'+esc(d.crrt)+'</dd><dt>Suy gan</dt><dd>'+esc(x.hp||'Chưa có dữ liệu')+'</dd><dt>'+(d.inf||/TM/.test(d.route)?'Pha truyền':'Cách dùng')+'</dt><dd>'+(d.inf?esc(d.inf.dils)+'; '+d.inf.t+' phút':esc(d.prep))+'</dd><dt>TDM</dt><dd>'+esc(d.tdm)+'</dd><dt>Thai kỳ</dt><dd>'+esc(x.pg?PG_TXT[x.pg][0]:'—')+'</dd><dt>Chống chỉ định</dt><dd class="d">'+esc(d.ci)+'</dd><dt>Tương tác</dt><dd>'+esc(d.ix)+'</dd></dl>'+
  lec30HTML(d.id)+'<div class="hrow"><a class="ibtn pri" href="#drug-'+d.id+'">Chuyên khảo đầy đủ</a><a class="ibtn" href="#dose-'+d.id+'">'+IC.calc+'Tính liều</a>'+(d.inf?'<a class="ibtn" href="#prep-'+d.id+'">Pha truyền</a>'+pxBtnHTML(d.id):'')+'</div></div>';}
 
 /* ---------- Panel danh mục ---------- */
@@ -2917,10 +3038,11 @@ function shell(html,opt){
  m.innerHTML=(opt.raw?html:'<section class="card page view">'+html+'</section>')+'<p class="credit">ABX Clinical Pro '+VER+' · Thiết kế và phát triển bởi <b>ThS. BS. Thái Trần Phúc Thiện</b></p><div class="disc">'+IC.info+'<span>Công cụ hỗ trợ học tập và tra cứu, không tự động kê đơn, không thay thế đánh giá lâm sàng. Dữ liệu cập nhật '+UPDATED+'; cần bác sĩ chuyên khoa nhiễm và dược sĩ lâm sàng thẩm định, đối chiếu kháng sinh đồ và danh mục thuốc bệnh viện. Không lưu thông tin định danh bệnh nhân.</span></div>';
  if(!opt.keep)scrollTo(0,0);
  const h=decodeURIComponent(location.hash.slice(1))||'home';
- document.querySelectorAll('.gpill').forEach(p=>{const g=p.dataset.g;const id=(h.match(/^d-(.+?)(--|$)/)||[])[1];p.classList.toggle('on',h==='g-'+g||h===g||(id&&orgOf(id)&&orgOf(id).id===g));});
+ document.querySelectorAll('.gpill').forEach(p=>{const g=p.dataset.g;const id=(h.match(/^d-(.+?)(--|$)/)||[])[1];const on=!!(h==='g-'+g||h===g||(id&&orgOf(id)&&orgOf(id).id===g));p.classList.toggle('on',on);if(on){p.setAttribute('aria-current','page');const b=$('#gbar');if(b._on!==g){b._on=g;b.scrollTo({left:p.offsetLeft-b.offsetLeft-14,behavior:S._keep?'auto':'smooth'});}}else p.removeAttribute('aria-current');});
+ if(h==='home'){const b=$('#gbar');b._on=null;b.scrollLeft=0;}
  sideList();renderSide();drawer(false);closeModal();
 }
-function keepScroll(fn){const y=scrollY;fn();scrollTo(0,y);}
+function keepScroll(fn){const y=scrollY;fn();document.querySelectorAll('#main .view').forEach(e=>e.classList.remove('view'));scrollTo(0,y);}
 function renderSide(){
  const s=$('#rp');if(!s)return;
  let h='<button class="rcol" id="rcol" aria-expanded="'+!S.rightHide+'">'+IC.side+(S.rightHide?'Mở cột phải':'Thu gọn cột phải')+'</button>';
@@ -2955,7 +3077,7 @@ function home(){
  let h='<section class="card hero view"><span class="gb">'+IC.pill+'Kháng sinh lâm sàng</span><h1>Kháng sinh điều trị theo kinh nghiệm</h1><p class="sum">Chọn bài ở Danh mục hoặc tìm kiếm. Mỗi bài: Điều trị nhanh → chọn tình trạng lâm sàng → phương án tham khảo theo dữ kiện.</p>'+
  '<div class="dnav"><a class="dnow em" href="#emergency">'+IC.flame+'<span>Cấp cứu nhanh – kháng sinh trong 1 giờ</span>'+IC.right+'</a><div class="dgrid">'+[['tools','calc','Công cụ tính'],['drugs','pill','Thư viện kháng sinh'],['dose','clip','Tính liều theo thận'],['prep','act','Pha & truyền'],['scores','layers','Thang điểm'],['mdr','micro','Vi khuẩn đa kháng'],['sepsis','heart','Hồi sức NKH'],['suyhohap','act','Suy hô hấp cấp'],['sources','book','Guideline']].map(t=>'<a class="dbtn" href="#'+t[0]+'">'+IC[t[1]]+'<span>'+t[2]+'</span></a>').join('')+'</div></div></section>';
  if(favs.length||S.recent.length)h+='<section class="card"><div class="sec-t">'+IC.bm+'Bài của bạn</div>'+(favs.length?'<div class="cgrp"><span>Yêu thích</span><div class="chips">'+favs.map(id=>'<a class="chip" href="#d-'+id+'">'+esc(DZ[id].n)+'</a>').join('')+'</div></div>':'')+(S.recent.length?'<div class="cgrp"><span>Gần đây</span><div class="chips">'+S.recent.filter(x=>DZ[x]).slice(0,8).map(id=>'<a class="chip" href="#d-'+id+'">'+esc(DZ[id].n)+'</a>').join('')+'</div></div>':'')+'</section>';
- h+='<section class="card"><div class="sec-t">'+IC.grid+'Nhóm bài <small>'+Object.keys(DZ).length+' bài</small></div><div class="rel">'+ORGAN.map(g=>'<a class="relb" style="--c:'+g.c+'" href="#g-'+g.id+'"><b>'+esc(g.n)+'</b><span>'+esc(g.s)+'</span><em>'+g.dz.length+' bài chính'+(g.ext.length?' · '+g.ext.length+' mở rộng':'')+'</em></a>').join('')+'</div></section>';
+ h+='<section class="card"><div class="sec-t">'+IC.grid+'Nhóm bài <small>'+Object.keys(DZ).length+' bài</small></div><div class="rel">'+ORGAN.map(g=>'<a class="relb gi" style="--c:'+g.c+'" href="#g-'+g.id+'"><i class="gic">'+IC[ORG_IC[g.id]]+'</i><b>'+esc(g.n)+'</b><span>'+esc(g.s)+'</span><em>'+g.dz.length+' bài chính'+(g.ext.length?' · '+g.ext.length+' mở rộng':'')+'</em>'+IC.right+'</a>').join('')+'</div></section>';
  shell(h,{raw:true});
 }
 function emergency(){
@@ -2974,7 +3096,8 @@ function tools(){
 const FN=[['dx','clip','Chẩn đoán'],['sev','layers','Phân độ'],['abx','steth','Điều trị chi tiết'],['dose','pill','Liều thuốc'],['calc','calc','Công cụ tính'],['micro','micro','Vi sinh'],['mon','act','Theo dõi'],['ref','book','Guideline']];
 function disease(id,tab){
  const d=DZ[id];if(!d)return notFound();
- tab=tab||'pt';if(tab==='pt'||!S._trk||S._trk!==id){if(S._trk!==id){track(id);S._trk=id;}}
+ if(!FN.some(f=>f[0]===tab))tab='pt';
+ const same=S._cur===id&&!!$('#ftabs'),kp=S._keep,y0=scrollY;S._cur=id;if(tab==='pt'||!S._trk||S._trk!==id){if(S._trk!==id){track(id);S._trk=id;}}
  const g=orgOf(id);const fav=S.fav.includes(id);const isExt=g&&g.ext.includes(id);
  const nref=(d.ref||[]).length;const rel=g?g.dz.concat(g.ext).filter(x=>x!==id&&DZ[x]):[];
  const nw=(()=>{const miss=missing(id);if(miss.length)return 0;const sel=S.sel[id];const lv=d.lv[sel.lv];return warnings(drugsIn(lv.rx.join(' '))).filter(x=>x[0]!=='info').length;})();
@@ -2984,8 +3107,14 @@ function disease(id,tab){
  '<div class="dlinks"><button class="lk" id="warnBtn">'+IC.alert+'Cảnh báo'+(nw?' ('+nw+')':'')+'</button><button class="lk" id="relBtn" aria-expanded="false">'+IC.link+'Bài liên quan ('+rel.length+')</button></div><div class="rellist" id="relList" hidden>'+rel.map(x=>'<a href="#d-'+x+'">'+esc(DZ[x].n)+'</a>').join('')+'</div></div><hr class="hsep">'+
  '<div class="hrow"><div class="seg" role="group" aria-label="Chế độ đọc"><button data-m="quick" class="'+(S.mode!=='deep'?'on':'')+'">Đọc nhanh</button><button data-m="deep" class="'+(S.mode==='deep'?'on':'')+'">Chuyên sâu</button></div><button class="ibtn" id="backBtn">'+IC.back+'Quay lại</button><button class="ibtn" id="copyBtn">'+IC.copy+'Sao chép</button><button class="ibtn" id="printBtn">'+IC.print+'In</button></div>'+
  '<div class="meta">'+IC.clock+'Cập nhật dữ liệu: '+UPDATED+' · '+IC.book+'<a href="#d-'+id+'--ref">'+nref+' nguồn guideline</a> · '+(d.part?'Đối chiếu một phần trực tuyến':'Cần thẩm định')+'</div></section>'+
- '<div id="tabc" class="view"></div>';
- shell(h,{raw:true,keep:S._keep});S._keep=false;
+ '<nav class="ftabs" id="ftabs" aria-label="Chức năng của bài">'+[['pt','','Điều trị nhanh']].concat(FN).map(f=>'<a class="ftab'+(f[0]==='pt'?' pt':'')+(f[0]===tab?' on':'')+'" href="#d-'+id+'--'+f[0]+'"'+(f[0]===tab?' aria-current="page"':'')+'>'+f[2]+'</a>').join('')+'</nav><div id="tabc" class="view"></div>';
+ if(same)h=h.replace('card hero view','card hero');if(kp)h=h.replace('id="tabc" class="view"','id="tabc"');
+ shell(h,{raw:true,keep:kp||same});S._keep=false;
+ {const ft=$('#ftabs'),on=ft.querySelector('.on');if(on)ft.scrollLeft=on.offsetLeft-ft.offsetLeft-(ft.clientWidth-on.offsetWidth)/2;
+  if(same&&!kp){setTimeout(()=>{const phone=getComputedStyle(ft).display!=='none';const el=phone?ft:$('#tabc');if(!el)return;const cs=getComputedStyle(document.documentElement);const off=(parseFloat(cs.getPropertyValue('--toph'))||0)+(parseFloat(cs.getPropertyValue('--gbh'))||0)+(phone?-1:12);
+   const h0=$('#main').querySelector('.hero');const base=h0.getBoundingClientRect().bottom+scrollY+(phone?12:14)-off;
+   if(!phone&&$('#tabc').getBoundingClientRect().top<innerHeight*.72&&$('#tabc').getBoundingClientRect().top>off-20)return;
+   scrollTo({top:Math.max(0,base),behavior:Math.abs(base-y0)<1100&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});},0);}}
  $('#favBtn').onclick=()=>{S.fav=fav?S.fav.filter(x=>x!==id):S.fav.concat(id);save('fav');toast(fav?'Đã bỏ khỏi yêu thích':'Đã thêm vào yêu thích');S._keep=true;disease(id,tab);};
  $('#printBtn').onclick=doPrint;$('#backBtn').onclick=()=>history.length>1?history.back():(location.hash='home');
  $('#copyBtn').onclick=()=>{const t=regimenText(id);if(!t){toast('Chưa đủ dữ kiện – hoàn tất Điều trị nhanh trước khi sao chép');return;}copyText(t);};
@@ -3100,7 +3229,7 @@ if(!S.rf)S.rf={};
 const RESP=['cap','hap','vap','asp','lung-abscess','empyema','copd','bronchiectasis','bsi-resp'];
 const CUTI=['pyelo','cuti','cauti','bsi-uro','prostatitis'];
 const ORGN={mrsa:'MRSA',pseudo:'P. aeruginosa',esbl:'Enterobacterales sinh ESBL',crab:'Acinetobacter kháng carbapenem (CRAB)',cre:'Enterobacterales kháng carbapenem (CRE)'};
-const SPEC={resp:'Đường hô hấp',urine:'Nước tiểu',blood:'Máu',other:'Vị trí khác / sàng lọc',unk:'Chưa rõ'};
+const SPECIMEN={resp:'Đường hô hấp',urine:'Nước tiểu',blood:'Máu',other:'Vị trí khác / sàng lọc',unk:'Chưa rõ'};
 const ISOT={le3:'≤3 tháng',m3to6:'3–6 tháng',gt6:'>6 tháng',unk:'Chưa rõ'};
 /* Câu hỏi chi tiết về lần phân lập: chỉ mở khi quy tắc của hội chứng cần */
 const ISOQ={cap:{mrsa:{spec:1},pseudo:{spec:1}},copd:{pseudo:{spec:1}},bronchiectasis:{pseudo:{spec:1}}};
@@ -3192,7 +3321,7 @@ function rfRecorded(id){
  if(r.ster==='yes')out.push('Corticoid toàn thân'+(sterHi()?' ≥20 mg/ngày ≥14 ngày (xếp là suy giảm miễn dịch)':IMM_DZ.includes(id)?(r.sterDose&&r.sterDur&&r.sterDose!=='unk'&&r.sterDur!=='unk'?' – chưa đạt ngưỡng ≥20 mg/ngày ≥14 ngày':' – chưa rõ liều/thời gian, chưa xếp là suy giảm miễn dịch'):''));
  else if(r.cush&&r.ster==='no')out.push('Không dùng corticoid toàn thân');
  else if(r.cush)out.push('Chưa rõ tiền sử dùng corticoid toàn thân'+(r.ster==='unk'?'':' (chưa trả lời)'));
- Object.entries(r.iso||{}).forEach(([o,x])=>{if(!used.has('iso:'+o))out.push('Tiền sử phân lập '+ORGN[o]+(x.spec?' – '+SPEC[x.spec]:'')+(x.t?' – '+ISOT[x.t]:''));});
+ Object.entries(r.iso||{}).forEach(([o,x])=>{if(!used.has('iso:'+o))out.push('Tiền sử phân lập '+ORGN[o]+(x.spec?' – '+SPECIMEN[x.spec]:'')+(x.t?' – '+ISOT[x.t]:''));});
  if(r.paq==='no')out.push('Chưa từng phân lập P. aeruginosa đường hô hấp');else if(r.paq==='unk')out.push('Chưa rõ tiền sử phân lập P. aeruginosa đường hô hấp');
  g2Items(id).forEach(g=>{if(r[g.k]&&!used.has(g.k))out.push(g.n);});
  if(fOn('recentabx'))out.push('Dùng kháng sinh trong 90 ngày');
@@ -3230,7 +3359,7 @@ function rfHTML(id){
  let isoFu='';
  if(r.isoOn||Object.keys(r.iso||{}).length){isoFu+='<div class="fu"><span>Vi khuẩn đã phân lập</span><div class="chips">'+orgs.map(o=>chip(!!isoOf(o),ORGN[o],'data-rf="iso" data-v="'+o+'"','','t-caut')).join('')+'</div></div>';
   orgs.forEach(o=>{const x=isoOf(o);const q=(ISOQ[id]||{})[o];if(!x||!q)return;
-   if(q.spec)isoFu+='<div class="fu"><span>'+ORGN[o]+': bệnh phẩm</span><div class="chips">'+Object.entries(SPEC).filter(e=>id==='cap'||RESP.includes(id)?e[0]!=='urine':true).map(e=>chip(x.spec===e[0],e[1],'data-rf="isoSpec" data-o="'+o+'" data-v="'+e[0]+'"','rad')).join('')+'</div></div>';
+   if(q.spec)isoFu+='<div class="fu"><span>'+ORGN[o]+': bệnh phẩm</span><div class="chips">'+Object.entries(SPECIMEN).filter(e=>id==='cap'||RESP.includes(id)?e[0]!=='urine':true).map(e=>chip(x.spec===e[0],e[1],'data-rf="isoSpec" data-o="'+o+'" data-v="'+e[0]+'"','rad')).join('')+'</div></div>';
    if(q.t)isoFu+='<div class="fu"><span>'+ORGN[o]+': thời điểm phân lập</span><div class="chips">'+Object.entries(ISOT).map(e=>chip(x.t===e[0],e[1],'data-rf="isoT" data-o="'+o+'" data-v="'+e[0]+'"','rad')).join('')+'</div></div>';});}
  const manual=(d.rk||[]);
  h+='<div class="rfg" id="cg-rk"><div class="rfh"><b>Nguy cơ vi khuẩn kháng thuốc</b>'+rfStatus(g2Any(id)||Object.values(sel.rk||{}).some(Boolean),sel.rkDone)+'</div><div class="chips">'+iso+items.map(g=>chip(!!r[g.k],esc(g.n),'data-rf="g2" data-v="'+g.k+'"','','t-caut')).join('')+'</div>'+isoFu+
@@ -3823,6 +3952,7 @@ function arfRender(tab){const m=arfModel();const v=m.v;
  return m;}
 function arfPage(tab){
  tab=ARF_TABS.some(t=>t[0]===tab)?tab:'pt';
+ const at0=document.querySelector('.arftabs'),aTop=at0&&scrollY>40?at0.getBoundingClientRect().top:null;
  let h='<a class="btn" href="#home">'+ICON.back+' Trang chủ</a><h1>Suy hô hấp cấp <small class="muted">người lớn</small></h1><p class="sub">Nhận định theo dữ liệu nhập: phân loại, khí máu, P/F, ROX, HACOR, lựa chọn oxy/HFNC/NIV, tiêu chuẩn đặt NKQ. Không tự tạo y lệnh; mọi gợi ý cần bác sĩ quyết định.</p>'+
  '<div class="actions"><button type="button" class="btn" id="arfNew">'+IC.userx+'Bệnh nhân mới</button><button type="button" class="btn" id="arfCopy">'+IC.copy+'Sao chép nhận định</button></div>'+
  '<div id="arfAlert" aria-live="polite"></div>'+
@@ -3831,6 +3961,7 @@ function arfPage(tab){
  '<details class="card arfsumc" open><summary><b>'+IC.check+'Nhận định tổng hợp</b> <small class="muted">theo thứ tự xử trí</small></summary><div id="arfSum"></div></details>'+
  '<details class="card"><summary><b>'+IC.book+'Nguồn và phiên bản hướng dẫn</b></summary><ul class="mlist">'+Object.keys(ARF_REF).map(k=>{const r=REFS[ARF_REF[k]];return r?'<li><b>'+esc(r.t)+'</b> – '+esc(r.o)+', '+r.y+(r.st==='xn'?' <span class="badge b-ok">Đã đối chiếu trực tuyến 12/2026</span>':' <span class="badge b-warn">Chưa kiểm chứng trực tuyến</span>')+' <a class="chip sm" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(r.q)+'">PubMed</a></li>':'';}).join('')+'</ul><p class="muted">Loại căn cứ: Chỉ định bắt buộc (BYT) · Khuyến cáo mạnh · Khuyến cáo có điều kiện · Không có khuyến cáo · Thực hành – cần thẩm định · Công cụ dự báo. Module chưa được BS hồi sức/hô hấp thẩm định.</p></details>';
  shell(h);
+ {const at=document.querySelector('.arftabs'),on=at.querySelector('.on');if(on)at.scrollLeft=on.offsetLeft-at.offsetLeft-20;if(aTop!=null)scrollTo(0,at.getBoundingClientRect().top+scrollY-Math.max(aTop,($('#top')||{offsetHeight:0}).offsetHeight+8));}
  const re=()=>keepScroll(()=>arfPage(tab));
  const main=$('#main');
  main.querySelectorAll('[data-af]').forEach(i=>i.oninput=()=>{ARF.v[i.dataset.af]=i.value;arfRender(tab);});
@@ -3956,7 +4087,7 @@ function lecSections(id){const d=DZ[id];const x2=DX2[id]||{};const S_=[];const a
  add(11,'part',(d.de?'<p><b>Theo tác nhân sau khi có vi sinh:</b> '+lecTxt(d.de)+'</p>':'')+'<p class="ind">Điều trị đích theo từng vi khuẩn phân lập (MSSA, MRSA, liên cầu, Enterococcus, E. coli, Klebsiella, Pseudomonas, Acinetobacter, ESBL, AmpC, kháng carbapenem, kỵ khí) có ở tab <a href="#d-'+id+'--micro">Vi sinh</a>. Phân biệt điều trị kinh nghiệm với điều trị đích; không tự động chọn kháng sinh dự trữ chỉ dựa trên tên vi khuẩn.</p>'+LEC_PEND);
  const ds=lecDrugsOf(d);
  add(12,'have','<div class="tw"><table class="rt"><thead><tr><th>Kháng sinh</th><th>Liều thông thường</th><th>Nhiễm khuẩn nặng</th><th>Tối đa</th><th>Truyền</th></tr></thead><tbody>'+ds.map(i=>{const g=DRUG_BY_ID[i];return '<tr><td data-l="Kháng sinh"><a class="dl" href="#drug-'+i+'">'+esc(g.n)+'</a></td><td data-l="Liều thông thường">'+esc(g.dose)+'</td><td data-l="Nặng">'+esc(g.sev)+'</td><td data-l="Tối đa">'+esc(g.max)+'</td><td data-l="Truyền">'+(g.inf?g.inf.t+' phút'+(g.inf.ext&&g.inf.ext!=='—'?'; kéo dài: '+esc(g.inf.ext):''):esc(g.route))+'</td></tr>';}).join('')+'</tbody></table></div><p class="ind">Liều mỗi lần và khoảng cách liều ghi trong cột; tổng liều/ngày và liều theo cân nặng tính ở tab <a href="#d-'+id+'--dose">Liều thuốc</a>. Pha truyền theo chế phẩm: nút “Ví dụ pha truyền theo liều” trong bảng thuốc.</p>'+lecSrc('Thư viện kháng sinh của ứng dụng (tờ HDSD, ASHP/IDSA) – cần dược sĩ lâm sàng thẩm định'));
- add(13,'have','<div class="tw"><table class="rt"><thead><tr><th>Kháng sinh</th><th>Theo CrCl</th><th>Lọc máu ngắt quãng</th><th>Lọc máu liên tục</th></tr></thead><tbody>'+ds.map(i=>{const g=DRUG_BY_ID[i];return '<tr><td data-l="Kháng sinh"><a class="dl" href="#drug-'+i+'">'+esc(g.n)+'</a></td><td data-l="Theo CrCl">'+g.renal.map(b=>(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+': '+esc(b[2])).join('<br>')+'</td><td data-l="Lọc máu ngắt quãng">'+esc(g.hd)+'</td><td data-l="CRRT">'+esc(g.crrt)+'</td></tr>';}).join('')+'</tbody></table></div>'+lecUl(['<b>Suy thận ổn định:</b> tính CrCl (Cockcroft–Gault) – không thay CrCl bằng eGFR khi bảng liều dựa trên CrCl.','<b>AKI/creatinin thay đổi nhanh:</b> công thức ước tính không tin cậy; ngày đầu thường dùng liều đầy đủ với β-lactam, đánh giá lại mỗi 24 giờ.','<b>Lọc máu ngắt quãng:</b> dùng liều sau lọc. <b>Lọc máu liên tục:</b> liều phụ thuộc liều dịch thải – có ô nhập trong Công cụ tính.'])+'<p class="ind">Tính CrCl, eGFR và liều cụ thể: tab <a href="#d-'+id+'--calc">Công cụ tính</a>.</p>'+lecSrc('Thư viện kháng sinh của ứng dụng'));
+ add(13,'have','<div class="tw"><table class="rt"><thead><tr><th>Kháng sinh</th><th>Theo CrCl</th><th>Lọc máu ngắt quãng</th><th>Lọc máu liên tục</th></tr></thead><tbody>'+ds.map(i=>{const g=DRUG_BY_ID[i];return '<tr><td data-l="Kháng sinh"><a class="dl" href="#drug-'+i+'">'+esc(g.n)+'</a></td><td data-l="Theo CrCl">'+g.renal.map(b=>esc(crR(b))+': '+esc(b[2])).join('<br>')+'</td><td data-l="Lọc máu ngắt quãng">'+esc(g.hd)+'</td><td data-l="CRRT">'+esc(g.crrt)+'</td></tr>';}).join('')+'</tbody></table></div>'+lecUl(['<b>Suy thận ổn định:</b> tính CrCl (Cockcroft–Gault) – không thay CrCl bằng eGFR khi bảng liều dựa trên CrCl.','<b>AKI/creatinin thay đổi nhanh:</b> công thức ước tính không tin cậy; ngày đầu thường dùng liều đầy đủ với β-lactam, đánh giá lại mỗi 24 giờ.','<b>Lọc máu ngắt quãng:</b> dùng liều sau lọc. <b>Lọc máu liên tục:</b> liều phụ thuộc liều dịch thải – có ô nhập trong Công cụ tính.'])+'<p class="ind">Tính CrCl, eGFR và liều cụ thể: tab <a href="#d-'+id+'--calc">Công cụ tính</a>.</p>'+lecSrc('Thư viện kháng sinh của ứng dụng'));
  const pgr=ds.map(i=>{const x=DRUGX[i]||{};const p=x.pg?PG_TXT[x.pg]:null;return p?'<b><a class="dl" href="#drug-'+i+'">'+esc(DRUG_BY_ID[i].n)+'</a></b> – thai kỳ: '+esc(p[0])+(PG_NOTE[i]?'. '+esc(PG_NOTE[i]):''):null;}).filter(Boolean);
  if(pgr.length)add(14,'part','<h4>Phụ nữ mang thai</h4>'+lecUl(pgr)+'<p class="ind">Người cao tuổi, béo phì, suy gan, suy giảm miễn dịch: xem cảnh báo tự động ở tab Tình trạng BN và bảng thuốc. Trẻ em: ứng dụng chỉ dành cho người lớn.</p>'+LEC_PEND);
  add(15,'have',lecAstHTML(d));
@@ -4006,7 +4137,7 @@ function lec30HTML(id){const d=DRUG_BY_ID[id];if(!d)return '';const x=DRUGX[id]|
  const ld=d.calc&&d.calc.load?d.calc.load.kg[0]+'–'+d.calc.load.kg[1]+' '+d.calc.load.unit+'/kg'+(d.calc.load.max?' (tối đa '+d.calc.load.max+' '+d.calc.load.unit+')':'')+(d.calc.load.note?' – '+d.calc.load.note:''):'Không có liều nạp trong dữ liệu của thuốc';
  const pg=x.pg?PG_TXT[x.pg]:null;
  const tox=(d.fl||[]).filter(f=>FLN[f]).map(f=>FLN[f]).join(', ');
- const R=[['Tên hoạt chất',esc(d.n)],['Nhóm kháng sinh',esc(d.cls)+' · WHO AWaRe: '+AWN[d.aw]],['Cơ chế tác dụng',mech?esc(mech):NA],['Phổ kháng khuẩn',esc(d.sp)],['Tác nhân không được bao phủ',no.length?esc(no.join(', '))+' <small class="muted">(theo bảng phổ của ứng dụng)</small>':NA],['Dạng bào chế và hàm lượng',prods.length?prods.map(p=>esc(p.brand+' – '+p.packs.map(k=>k.form).join(', '))).join('<br>')+' <small class="muted">(chế phẩm đã xác minh tờ HDSD)</small>':NA],['Chỉ định',esc(d.ind)],['Chống chỉ định',esc(d.ci)],['Liều thông thường',esc(d.dose)],['Liều nhiễm khuẩn nặng',esc(d.sev)],['Liều nạp',esc(ld)],['Liều duy trì',esc(d.dose)],['Liều tối đa',esc(d.max)],['Đường dùng',esc(d.route)],['Khoảng cách liều','Ghi trong liều thông thường/nặng (mục 9–10)'],['Cách pha theo chế phẩm',prods.length?pxBtnHTML(id):(d.inf?esc(d.inf.recon):esc(d.prep||'')||NA)],['Dung môi tương thích',d.inf?esc(d.inf.dils):NA],['Thời gian truyền',d.inf?d.inf.t+' phút'+(d.inf.ext&&d.inf.ext!=='—'?'; truyền kéo dài: '+esc(d.inf.ext):''):NA],['Độ ổn định sau pha',d.inf&&d.inf.stab?esc(d.inf.stab):NA],['Chỉnh liều theo thận',d.renal.map(b=>'CrCl '+(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+': '+esc(b[2])).join('<br>')],['Chỉnh liều theo gan',x.hp?esc(x.hp):NA],['Lọc máu ngắt quãng',esc(d.hd)],['Lọc máu liên tục',esc(d.crrt)],['Tác dụng không mong muốn',esc(d.ae)],['Tương tác thuốc',esc(d.ix)],['Theo dõi độc tính',tox?esc(tox):'Theo tác dụng không mong muốn (mục 24)'],['Theo dõi nồng độ thuốc (TDM)',esc(d.tdm)],['Khả năng chuyển đường uống',/uống/i.test(d.route)?'Có dạng uống ('+esc(d.route)+') – kiểm tra sinh khả dụng và chỉ định':'Không có dạng uống trong dữ liệu ('+esc(d.route)+')'],['Thai kỳ và cho con bú',(pg?'Thai kỳ: '+esc(pg[0])+(PG_NOTE[id]?'. '+esc(PG_NOTE[id]):''):'Thai kỳ: chưa có dữ liệu')+'. Cho con bú: '+NA],['Nguồn tài liệu','Tờ hướng dẫn sử dụng chính thức, ASHP/IDSA (vancomycin 2020), đồng thuận polymyxin 2019, WHO AWaRe 2023; tờ HDSD chế phẩm do người dùng cung cấp. Cần dược sĩ lâm sàng thẩm định.']];
+ const R=[['Tên hoạt chất',esc(d.n)],['Nhóm kháng sinh',esc(d.cls)+' · WHO AWaRe: '+AWN[d.aw]],['Cơ chế tác dụng',mech?esc(mech):NA],['Phổ kháng khuẩn',esc(d.sp)],['Tác nhân không được bao phủ',no.length?esc(no.join(', '))+' <small class="muted">(theo bảng phổ của ứng dụng)</small>':NA],['Dạng bào chế và hàm lượng',prods.length?prods.map(p=>esc(p.brand+' – '+p.packs.map(k=>k.form).join(', '))).join('<br>')+' <small class="muted">(chế phẩm đã xác minh tờ HDSD)</small>':NA],['Chỉ định',esc(d.ind)],['Chống chỉ định',esc(d.ci)],['Liều thông thường',esc(d.dose)],['Liều nhiễm khuẩn nặng',esc(d.sev)],['Liều nạp',esc(ld)],['Liều duy trì',esc(d.dose)],['Liều tối đa',esc(d.max)],['Đường dùng',esc(d.route)],['Khoảng cách liều','Ghi trong liều thông thường/nặng (mục 9–10)'],['Cách pha theo chế phẩm',prods.length?pxBtnHTML(id):(d.inf?esc(d.inf.recon):esc(d.prep||'')||NA)],['Dung môi tương thích',d.inf?esc(d.inf.dils):NA],['Thời gian truyền',d.inf?d.inf.t+' phút'+(d.inf.ext&&d.inf.ext!=='—'?'; truyền kéo dài: '+esc(d.inf.ext):''):NA],['Độ ổn định sau pha',d.inf&&d.inf.stab?esc(d.inf.stab):NA],['Chỉnh liều theo thận',d.renal.map(b=>'CrCl '+esc(crR(b))+': '+esc(b[2])).join('<br>')],['Chỉnh liều theo gan',x.hp?esc(x.hp):NA],['Lọc máu ngắt quãng',esc(d.hd)],['Lọc máu liên tục',esc(d.crrt)],['Tác dụng không mong muốn',esc(d.ae)],['Tương tác thuốc',esc(d.ix)],['Theo dõi độc tính',tox?esc(tox):'Theo tác dụng không mong muốn (mục 24)'],['Theo dõi nồng độ thuốc (TDM)',esc(d.tdm)],['Khả năng chuyển đường uống',/uống/i.test(d.route)?'Có dạng uống ('+esc(d.route)+') – kiểm tra sinh khả dụng và chỉ định':'Không có dạng uống trong dữ liệu ('+esc(d.route)+')'],['Thai kỳ và cho con bú',(pg?'Thai kỳ: '+esc(pg[0])+(PG_NOTE[id]?'. '+esc(PG_NOTE[id]):''):'Thai kỳ: chưa có dữ liệu')+'. Cho con bú: '+NA],['Nguồn tài liệu','Tờ hướng dẫn sử dụng chính thức, ASHP/IDSA (vancomycin 2020), đồng thuận polymyxin 2019, WHO AWaRe 2023; tờ HDSD chế phẩm do người dùng cung cấp. Cần dược sĩ lâm sàng thẩm định.']];
  return drugSrcHTML(id)+'<details class="more"><summary>Bảng tra đủ 30 mục</summary><div class="tw"><table class="rt"><tbody>'+R.map((r,i)=>'<tr><td data-l="'+(i+1)+'. '+esc(r[0])+'"><b class="lec30k">'+(i+1)+'. '+esc(r[0])+'</b><div>'+r[1]+'</div></td></tr>').join('')+'</tbody></table></div></details>';}
 
 
@@ -4214,13 +4345,32 @@ function route(){
  else if(hsh==='suyhohap'||hsh.startsWith('suyhohap--'))arfPage(hsh.split('--')[1]);
  else notFound();
 }
-window.addEventListener('hashchange',route);
+/* Quay lại đúng vị trí đang đọc và mở lại mục đang mở */
+try{history.scrollRestoration='manual';}catch(e){}
+const NAVP={};let navN=0;
+const navKey=()=>{let k=history.state&&history.state.k;if(!k){k='k'+Date.now()+(navN++);try{history.replaceState({k},'');}catch(e){}}return k;};
+let navCur=navKey();
+const navOpen=()=>[...document.querySelectorAll('#main details')];
+window.addEventListener('hashchange',()=>{
+ NAVP[navCur]={y:scrollY,o:navOpen().map(d=>d.open?1:0)};
+ const st=history.state,back=st&&st.k&&NAVP[st.k];navCur=navKey();
+ if(!/^#(d-|src-)/.test(location.hash))S._cur=null;
+ if(back)S._cur=null;
+ route();
+ if(back){const ds=navOpen();if(ds.length===back.o.length)ds.forEach((d,i)=>{d.open=!!back.o[i];});document.querySelectorAll('#main .view').forEach(e=>e.classList.remove('view'));scrollTo(0,back.y);}
+});
+/* Bảng thuốc: khóa cuộn nền, trả lại vị trí bấm khi đóng */
+{let lastF=null;const m=()=>$('#modal');const watch=()=>{const el=m();if(!el)return setTimeout(watch,200);new MutationObserver(()=>{const on=el.classList.contains('on'),was=document.documentElement.classList.contains('mlock');if(on===was)return;document.documentElement.classList.toggle('mlock',on);if(on){lastF=document.activeElement;const b=$('#mbox');b.tabIndex=-1;b.scrollTop=0;b.focus({preventScroll:true});}else if(lastF&&lastF.isConnected)lastF.focus({preventScroll:true});}).observe(el,{attributes:true,attributeFilter:['class']});};setTimeout(watch,0);}
 syncAbg(store.get('abgT',{}));
 route();
 window.__ABX={ptCalc,doseCalc,findDrugs,warnings,S,regimenText,missing:id=>missing(id)};
 })();
 
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{
+ const had=!!navigator.serviceWorker.controller;let shown=false,last=Date.now();
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<span><b>Đã có bản mới.</b> Bấm để cập nhật.</span><button class="ibtn pri" type="button">Cập nhật</button><button class="x" type="button" aria-label="Để sau">✕</button>';d.children[1].onclick=()=>location.reload();d.children[2].onclick=()=>d.remove();document.body.appendChild(d);});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>300000){last=Date.now();r.update().catch(()=>{});}});}).catch(()=>{});
+});</script>
 </body>
 </html>
