@@ -655,7 +655,7 @@ const DRUGS = [
  renal:[[30,INF9,'Mỗi 6–8 giờ'],[15,30,'Mỗi 12 giờ'],[0,15,'Mỗi 24 giờ']],hd:'Mỗi 24 giờ, cho liều sau lọc máu.',crrt:'3 g mỗi 8 giờ (tham vấn dược sĩ).',
  tdm:'Không cần.',prep:'Xem công cụ pha truyền.',ci:'Dị ứng penicillin; tiền sử vàng da/rối loạn gan do ampicillin/sulbactam.',ae:'Đau tại chỗ tiêm, tiêu chảy, tăng men gan, phát ban, C. difficile.',ix:'Allopurinol (phát ban), methotrexate, warfarin.',
  calc:{fixed:true},inf:{vials:[1500,3000],recon:'Nước cất pha tiêm',rv:{1500:3.2,3000:6.4},dils:'NaCl 0,9%',maxc:45,vol:[100],t:30,ext:'Truyền kéo dài 3–4 giờ cho Acinetobacter (cần đối chiếu độ ổn định)',cont:'Không',stab:'NaCl 0,9%: khoảng 8 giờ ở 25°C.',inc:'Không trộn với aminoglycoside.',note:'IM hoặc TM chậm 10–15 phút (dung dịch hoàn nguyên).'}},
-{id:'oxacillin',n:'Oxacillin',cls:'Penicillin kháng penicillinase',aw:'A',route:'TM',fl:['bl','pen','hep'],kw:['oxacillin','nafcillin','cloxacillin','flucloxacillin','dicloxacillin'],
+{id:'oxacillin',n:'Oxacillin',cls:'Penicillin kháng penicillinase',aw:'A',route:'TM',fl:['bl','pen','hep'],kw:['oxacillin','nafcillin','cloxacillin','flucloxacillin'],
  sp:'MSSA, liên cầu. Không có tác dụng với MRSA, Gram âm.',ind:'MSSA: nhiễm khuẩn huyết, viêm nội tâm mạc, viêm xương tủy, da mô mềm nặng.',
  dose:'1–2 g TM mỗi 4–6 giờ.',sev:'2 g TM mỗi 4 giờ (12 g/ngày) cho nhiễm khuẩn huyết/viêm nội tâm mạc MSSA.',max:'12 g/ngày.',
  renal:[[10,INF9,'Thường không cần chỉnh'],[0,10,'Giảm liều/kéo dài khoảng cách khi suy thận nặng, theo dõi thần kinh']],hd:'Không cần bổ sung liều.',crrt:'Không chỉnh liều.',
@@ -836,7 +836,7 @@ const DRUGS = [
  dose:'TM 600–900 mg mỗi 8 giờ; uống 300–450 mg mỗi 6–8 giờ.',sev:'900 mg TM mỗi 8 giờ (hoại tử mô mềm, độc tố).',max:'2,7 g/ngày (TM) (nhãn: 4,8 g/ngày).',renal:[[0,INF9,'Không chỉnh liều']],hd:'Không cần.',crrt:'Không chỉnh liều.',
  tdm:'Không cần.',prep:'Pha ≤18 mg/mL; tốc độ ≤30 mg/phút.',ci:'Dị ứng lincosamid; tiền sử viêm đại tràng do kháng sinh.',ae:'C. difficile (nguy cơ cao nhất), tiêu chảy, phát ban, tăng men gan.',ix:'Thuốc giãn cơ, erythromycin (đối kháng).',
  calc:{fixed:true},inf:{vials:[300,600,900],recon:'Dung dịch có sẵn (150 mg/mL)',rv:{300:0,600:0,900:0},dils:'NaCl 0,9%; glucose 5%',maxc:18,vol:[50],t:30,ext:'Không',cont:'Không',stab:'Khoảng 24 giờ ở 25°C.',inc:'Không tiêm bolus; không trộn thuốc khác.',note:'Tốc độ tối đa 30 mg/phút; tối đa 1200 mg/giờ.',maxRate:30}},
-{id:'colistin',n:'Colistin (colistimethate)',cls:'Polymyxin',aw:'R',route:'TM / khí dung',fl:['neph','neuro','nm'],kw:['colistin','colistimethate','polymyxin'],
+{id:'colistin',n:'Colistin (colistimethate)',cls:'Polymyxin',aw:'R',route:'TM / khí dung',fl:['neph','neuro','nm'],kw:['colistin','colistimethate'],
  sp:'Gram âm đa kháng: Acinetobacter baumannii, Pseudomonas, Enterobacterales kháng carbapenem (CRE). Không có tác dụng Proteus, Serratia, Burkholderia, Gram dương, kỵ khí.',ind:'CRAB/CRE/Pseudomonas kháng carbapenem khi không có thuốc mới (phối hợp ≥1 thuốc), thường dùng tại Việt Nam. Thuốc Reserve (WHO AWaRe).',
  dose:'Liều nạp 9 triệu IU (khoảng 300 mg colistin base) rồi 4,5 triệu IU mỗi 12 giờ (chức năng thận bình thường); hoặc dùng công thức đồng thuận quốc tế 2019 (xem công cụ tính liều).',sev:'Như trên; liều duy trì tối đa khoảng 360 mg colistin base/ngày.',max:'Liều nạp tối đa 300 mg colistin base (khoảng 9 MIU).',
  renal:[[80,INF9,'4,5 MIU mỗi 12 giờ (CBA ~150 mg)'],[50,80,'3,5–4,5 MIU mỗi 12 giờ'],[30,50,'2,5–3,5 MIU mỗi 12 giờ'],[10,30,'2–2,5 MIU mỗi 12 giờ'],[0,10,'1,75–2,2 MIU mỗi 12 giờ (khoảng 3,5–4,4 MIU/ngày)']],hd:'Liều ngày lọc: duy trì + bổ sung khoảng 30% tổng liều/ngày (theo đồng thuận 2019).',crrt:'Liều nạp 9 MIU; duy trì khoảng 440 mg CBA/ngày (~13 MIU/ngày) chia mỗi 12 giờ (~6,5 MIU mỗi 12 giờ); tăng ~10% cho mỗi 10 mL/kg/giờ hiệu suất lọc >30 mL/kg/giờ (Tsuji 2019; tham vấn dược sĩ).',
@@ -1472,20 +1472,77 @@ DRUGS.push({id:'aztreonam',n:'Aztreonam',cls:'Monobactam',aw:'R',route:'TM / IM'
  ae:'Phát ban, tăng men gan, tiêu chảy, viêm tĩnh mạch.',ix:'Không có tương tác quan trọng thường gặp.',calc:{fixed:true},
  inf:{vials:[1000,2000],recon:'Nước cất pha tiêm',rv:{1000:3,2000:6},dils:'NaCl 0,9%; glucose 5%',maxc:20,vol:[100],t:30,ext:'Có thể truyền kéo dài (cần đối chiếu)',cont:'Không',stab:'Khoảng 48 giờ ở 25°C (NaCl 0,9%, ≤20 mg/mL).',inc:'Không trộn với metronidazole, vancomycin trong cùng túi.',note:'Có thể tiêm TM chậm 3–5 phút.'}});
 DRUG_BY_ID.aztreonam = DRUGS[DRUGS.length-1];
+/* ---------- v4.8: 5 kháng sinh mới + tách dicloxacillin, polymyxin B ---------- */
+const DM='https://dailymed.nlm.nih.gov/dailymed/';
+DRUGS.push(
+{id:'dicloxacillin',n:'Dicloxacillin',cls:'Penicillin kháng penicillinase',aw:'A',route:'Uống',fl:['bl','pen','hep'],kw:['dicloxacillin'],
+ sp:'Tụ cầu tiết penicillinase còn nhạy (MSSA). Không có tác dụng với MRSA, Gram âm.',ind:'Nhiễm khuẩn do tụ cầu nhạy, mức độ dùng được đường uống: da – mô mềm, bàn chân đái tháo đường nhẹ (Chợ Rẫy, lựa chọn thay thế).',
+ dose:'Tờ HDSD Mỹ: 125 mg mỗi 6 giờ (nhẹ–vừa), 250 mg mỗi 6 giờ (nặng). Chợ Rẫy (bàn chân ĐTĐ nhẹ): 500 mg uống mỗi 6 giờ.',sev:'Nhiễm khuẩn nặng cần đường tĩnh mạch: không dùng dạng uống này, xem oxacillin/cefazolin.',max:'Tờ HDSD đã tra không ghi liều tối đa/ngày.',
+ renal:[[0,INF9,'Suy thận: tờ HDSD ghi cân nhắc giảm liều, không cho con số cụ thể']],hd:'Không thẩm tách được đáng kể.',crrt:'Chưa có dữ liệu trong nguồn đã tra.',
+ tdm:'Không thường quy.',prep:'Uống lúc đói (trước ăn 1 giờ hoặc sau ăn 2 giờ) với ít nhất 120 mL nước; không uống khi nằm hoặc ngay trước khi ngủ (nguy cơ viêm/loét thực quản).',
+ ci:'Quá mẫn với bất kỳ penicillin nào hoặc thành phần của thuốc.',ae:'Buồn nôn, nôn, tiêu chảy, viêm đại tràng giả mạc, viêm/loét thực quản, phát ban, phản vệ (hiếm), giảm bạch cầu, viêm gan ứ mật (hiếm).',ix:'Warfarin (giảm tác dụng chống đông – theo dõi INR), tetracyclin (tránh phối hợp), probenecid (tăng nồng độ).',calc:{fixed:true}},
+{id:'cefpodoxime',n:'Cefpodoxime',cls:'Cephalosporin thế hệ 3 (uống)',aw:'W',route:'Uống',fl:['bl','ceph','cdiff'],kw:['cefpodoxime','cefpodoxim'],
+ sp:'Phế cầu (trừ kháng penicillin), S. pyogenes, MSSA, H. influenzae, M. catarrhalis, E. coli, K. pneumoniae, P. mirabilis nhạy. Không dùng cho MRSA, Enterococcus, Pseudomonas, ESBL.',ind:'Viêm phổi cộng đồng, đợt cấp viêm phế quản mạn/COPD, viêm mô bào nhẹ, viêm bàng quang; xuống thang đường uống.',
+ dose:'Hô hấp: 200 mg uống mỗi 12 giờ. Viêm bàng quang: 100 mg mỗi 12 giờ. Da – mô mềm: 400 mg mỗi 12 giờ.',sev:'Không dùng cho nhiễm khuẩn nặng (chỉ có đường uống).',max:'800 mg/ngày (mức cao nhất trong tờ HDSD, cho da – mô mềm).',
+ renal:[[30,INF9,'Không chỉnh liều'],[0,30,'Giữ liều mỗi lần, giãn khoảng cách thành mỗi 24 giờ']],hd:'3 lần/tuần, sau lọc máu.',crrt:'Chưa có dữ liệu trong nguồn đã tra.',
+ tdm:'Không cần.',prep:'Uống cùng thức ăn để tăng hấp thu.',ci:'Dị ứng cefpodoxime hoặc nhóm cephalosporin.',ae:'Tiêu chảy, buồn nôn, đau bụng, đau đầu, nấm âm đạo; C. difficile.',ix:'Thuốc kháng acid, kháng H2 (giảm hấp thu khoảng 30%); probenecid (tăng nồng độ); thuốc độc thận (theo dõi creatinin).',calc:{fixed:true}},
+{id:'cefdinir',n:'Cefdinir',cls:'Cephalosporin thế hệ 3 (uống)',aw:'W',route:'Uống',fl:['bl','ceph','cdiff'],kw:['cefdinir'],
+ sp:'Phế cầu nhạy penicillin, S. pyogenes, MSSA, H. influenzae, M. catarrhalis; in vitro: E. coli, K. pneumoniae, P. mirabilis. Kháng: Pseudomonas, Enterobacter, Enterococcus, MRSA.',ind:'Viêm phổi cộng đồng nhẹ, đợt cấp viêm phế quản mạn/COPD, da – mô mềm nhẹ. Chợ Rẫy có dùng trong viêm bàng quang.',
+ dose:'300 mg uống mỗi 12 giờ; hoặc 600 mg mỗi 24 giờ (đợt cấp viêm phế quản mạn, viêm xoang, viêm họng). Theo tờ HDSD, viêm phổi và da – mô mềm phải dùng 2 lần/ngày.',sev:'Không dùng cho nhiễm khuẩn nặng (chỉ có đường uống).',max:'600 mg/ngày.',
+ renal:[[30,INF9,'Không chỉnh liều'],[0,30,'300 mg mỗi 24 giờ']],hd:'300 mg cách ngày; cho thêm 300 mg cuối mỗi buổi lọc.',crrt:'Chưa có dữ liệu trong nguồn đã tra.',
+ tdm:'Không cần.',prep:'Uống cách thuốc kháng acid (nhôm/magnesi) và sắt ít nhất 2 giờ.',ci:'Dị ứng nhóm cephalosporin.',ae:'Tiêu chảy (khoảng 15%), buồn nôn, đau đầu, nấm âm đạo; C. difficile; co giật khi suy thận không giảm liều.',ix:'Sắt (giảm hấp thu tới 80%), kháng acid nhôm/magnesi (giảm khoảng 40%), probenecid (tăng AUC khoảng 2 lần).',calc:{fixed:true}},
+{id:'cefixime',n:'Cefixime',cls:'Cephalosporin thế hệ 3 (uống)',aw:'W',route:'Uống',fl:['bl','ceph','cdiff','anticoag'],kw:['cefixime','cefixim'],
+ sp:'S. pyogenes, phế cầu nhạy, H. influenzae, M. catarrhalis, E. coli, P. mirabilis, lậu cầu nhạy. Kháng: phần lớn tụ cầu (kể cả MRSA), Enterococcus, Pseudomonas, Listeria, phần lớn Enterobacter.',ind:'Đợt cấp viêm phế quản mạn/COPD, nhiễm khuẩn tiết niệu không biến chứng. Không chọn khi nghi tụ cầu.',
+ dose:'400 mg/ngày: 400 mg mỗi 24 giờ hoặc 200 mg mỗi 12 giờ.',sev:'Không dùng cho nhiễm khuẩn nặng (chỉ có đường uống).',max:'400 mg/ngày.',
+ renal:[[60,INF9,'Liều bình thường'],[21,60,'Cần chỉnh liều: tờ HDSD ghi viên 400 mg không phù hợp ở mức này – hỏi dược sĩ, chọn dạng bào chế khác hoặc thuốc khác'],[0,21,'200 mg/ngày (nửa viên 400 mg)']],hd:'Tờ HDSD ghi viên 400 mg không phù hợp khi lọc máu; hỏi dược sĩ.',crrt:'Chưa có dữ liệu trong nguồn đã tra.',
+ tdm:'Không cần.',prep:'Uống không phụ thuộc bữa ăn.',ci:'Dị ứng cefixime hoặc cephalosporin khác.',ae:'Tiêu chảy (khoảng 16%), buồn nôn, đau bụng, khó tiêu; phát ban, tăng men gan, co giật, C. difficile.',ix:'Warfarin/chống đông (kéo dài PT), carbamazepin (tăng nồng độ).',calc:{fixed:true}},
+{id:'tobramycin',n:'Tobramycin',cls:'Aminoglycoside',aw:'W',route:'TM / IM',fl:['neph','oto','nm'],kw:['tobramycin'],
+ sp:'Gram âm hiếu khí: P. aeruginosa, E. coli, Klebsiella, Enterobacter, Serratia, Proteus; S. aureus nhạy. Kém với liên cầu, Enterococcus; không có tác dụng kỵ khí.',ind:'Phối hợp khi nghi Pseudomonas/Gram âm đa kháng: viêm phổi bệnh viện, bàn chân ĐTĐ nặng (Chợ Rẫy).',
+ dose:'Chợ Rẫy, liều cao – giãn cách: 5,1 mg/kg TTM mỗi 24 giờ. Liều nhỏ – khoảng cách ngắn: tải 5–7 mg/kg, sau đó 1,7–2 mg/kg mỗi 8 giờ. (Tờ HDSD Mỹ: 1 mg/kg mỗi 8 giờ.)',sev:'Chợ Rẫy: 7 mg/kg mỗi 24 giờ trường hợp nặng.',max:'Tờ HDSD Mỹ: không quá 5 mg/kg/ngày nếu không theo dõi nồng độ. Dùng 5,1–7 mg/kg/ngày thì phải theo dõi nồng độ.',
+ renal:[[80,INF9,'5,1 mg/kg mỗi 24 giờ (nặng: 7 mg/kg)'],[60,80,'4 mg/kg mỗi 24 giờ'],[40,60,'3,5 mg/kg mỗi 24 giờ'],[30,40,'2,5 mg/kg mỗi 24 giờ'],[20,30,'4 mg/kg mỗi 48 giờ'],[10,20,'3 mg/kg mỗi 48 giờ'],[0,10,'2 mg/kg mỗi 72 giờ và sau lọc']],hd:'2 mg/kg mỗi 72 giờ và sau lọc (Chợ Rẫy, tr.140).',crrt:'Chưa có dữ liệu trong nguồn đã tra; theo nồng độ thuốc, tham vấn dược sĩ.',
+ tdm:'Bắt buộc. Liều nhỏ – khoảng cách ngắn: đỉnh 4–10 mg/L, đáy 1–2 mg/L (Chợ Rẫy). Tờ HDSD: tránh đỉnh >12 mg/L và đáy >2 mg/L; đo sau 2–3 liều, rồi mỗi 3–4 ngày.',prep:'Pha trong 50–100 mL NaCl 0,9% hoặc glucose 5%, truyền 20–60 phút (không dưới 20 phút). Không trộn chung với thuốc khác, nhất là β-lactam.',
+ ci:'Quá mẫn với aminoglycoside. Tránh khi mang thai (độc cho thai).',ae:'Độc thận, độc tai (tiền đình/thính giác, không hồi phục), ức chế thần kinh cơ gây liệt hô hấp.',ix:'Thuốc độc thận/độc tai khác (vancomycin, colistin, polymyxin B, amphotericin B, thuốc cản quang), thuốc lợi tiểu mạnh, thuốc giãn cơ.',
+ calc:{basis:'adj',maint:{kg:[5.1,7],unit:'mg',int:'mỗi 24 giờ khi CrCl ≥80 (thấp hơn: xem bảng thận)'}}},
+{id:'rifampicin',n:'Rifampicin',cls:'Rifamycin',aw:'W',route:'Uống / TM',fl:['hep','ddi'],kw:['rifampicin','rifampin'],
+ sp:'Tụ cầu (MSSA, MRSA, CoNS) in vitro, vi khuẩn trên màng sinh học của vật liệu nhân tạo; M. tuberculosis. Kháng thuốc xuất hiện rất nhanh khi dùng đơn độc.',ind:'Viêm nội tâm mạc van nhân tạo (luôn PHỐI HỢP). Lao: theo chương trình chống lao. Loại trừ lao tiến triển trước khi dùng cho chỉ định khác.',
+ dose:'Viêm nội tâm mạc van nhân tạo: Chợ Rẫy 600 mg uống mỗi 24 giờ; phác đồ quốc tế trong bài: 300 mg uống mỗi 8 giờ. Hai nguồn khác nhau – bác sĩ quyết định.',sev:'Không dùng đơn trị trong mọi trường hợp nhiễm tụ cầu.',max:'Tờ HDSD (chỉ định lao): 600 mg/ngày. Phác đồ quốc tế cho van nhân tạo: 900 mg/ngày.',
+ renal:[[0,INF9,'Không cần chỉnh liều (đến 600 mg/ngày)']],hd:'Chưa có dữ liệu trong nguồn đã tra.',crrt:'Chưa có dữ liệu trong nguồn đã tra.',
+ tdm:'Theo dõi men gan, bilirubin trước điều trị và mỗi 2–4 tuần nếu có bệnh gan; công thức máu.',prep:'Uống lúc đói (trước ăn 1 giờ hoặc sau ăn 2 giờ) với 1 ly nước đầy; uống trước thuốc kháng acid ít nhất 1 giờ. Báo trước: nước tiểu, mồ hôi, nước mắt có màu đỏ cam.',
+ ci:'Quá mẫn rifamycin; đang dùng saquinavir/ritonavir, atazanavir, darunavir, fosamprenavir, tipranavir, cabotegravir, lenacapavir, praziquantel, lurasidone.',ae:'Độc gan, rối loạn tiêu hóa, phát ban, hội chứng giả cúm, giảm tiểu cầu/bạch cầu, thiếu máu tán huyết, bệnh phổi kẽ (hiếm).',
+ ix:'Cảm ứng enzym mạnh, làm GIẢM tác dụng: warfarin (INR giảm – theo dõi sát, kể cả khi ngừng rifampicin), DOAC (tránh phối hợp), statin, chẹn calci (nifedipin, diltiazem, verapamil), losartan, thuốc tránh thai, azol. Clopidogrel: không khuyến khích phối hợp.',calc:{fixed:true}},
+{id:'polymyxinb',n:'Polymyxin B',cls:'Polymyxin',aw:'R',route:'TM',fl:['neph','neuro','nm'],kw:['polymyxin b'],
+ sp:'P. aeruginosa, Klebsiella, E. coli, Acinetobacter đa kháng/kháng carbapenem. Không có tác dụng với Proteus, cầu khuẩn Gram âm, mọi vi khuẩn Gram dương, nấm.',ind:'Gram âm kháng carbapenem khi không có lựa chọn an toàn hơn, phối hợp thuốc. Không ưu tiên cho nhiễm khuẩn tiết niệu (chọn colistin).',
+ dose:'Đồng thuận quốc tế 2019: tải 2–2,5 mg/kg (20.000–25.000 đơn vị/kg), sau đó 1,25–1,5 mg/kg (12.500–15.000 đơn vị/kg) TTM mỗi 12 giờ. KHÔNG dùng liều và đơn vị của colistin.',sev:'Như trên, bắt buộc có liều tải.',max:'Tờ HDSD Mỹ: tổng 25.000 đơn vị/kg/ngày (2,5 mg/kg/ngày), thấp hơn mức cao của đồng thuận 2019.',
+ renal:[[0,INF9,'Hai nguồn khác nhau: đồng thuận 2019 KHÔNG chỉnh liều theo thận; tờ HDSD Mỹ ghi giảm liều khi suy thận. Hội chẩn dược sĩ']],hd:'Đồng thuận 2019: không chỉnh liều. Hội chẩn dược sĩ.',crrt:'Đồng thuận 2019: không chỉnh liều. Hội chẩn dược sĩ.',
+ tdm:'Theo dõi creatinin hằng ngày, nước tiểu; đo nồng độ nếu làm được.',prep:'Quy đổi: 1 mg = 10.000 đơn vị; lọ 500.000 đơn vị = 50 mg. Tờ HDSD: pha 500.000 đơn vị trong 300–500 mL glucose 5%, truyền tĩnh mạch.',
+ ci:'Quá mẫn với polymyxin.',ae:'Độc thận, độc thần kinh (tê bì, chóng mặt, ngừng thở), viêm tĩnh mạch, sốt do thuốc.',ix:'Thuốc độc thận/độc thần kinh khác (aminoglycoside, colistin, vancomycin), thuốc giãn cơ (nguy cơ liệt hô hấp).',
+ calc:{load:{kg:[2,2.5],unit:'mg',note:'(1 mg = 10.000 đơn vị)'},maint:{kg:[1.25,1.5],unit:'mg',int:'mỗi 12 giờ'}}}
+);
+DRUGS.slice(-7).forEach(d=>{DRUG_BY_ID[d.id]=d;});
+/* Nguồn theo từng thuốc mới */
+const DRUG_SRC={
+ dicloxacillin:[['Tờ HDSD Dicloxacillin (DailyMed)',DM+'drugInfo.cfm?setid=8478f242-c715-4984-ac1d-dc79dc28665e'],['Chợ Rẫy 2024, tr.91']],
+ cefpodoxime:[['Tờ HDSD Cefpodoxime (DailyMed)',DM+'fda/fdaDrugXsl.cfm?setid=8519a9d8-7106-4545-bc58-859ee9a6708e'],['Chợ Rẫy 2024, tr.53–55, 75–76, 87–88']],
+ cefdinir:[['Tờ HDSD Cefdinir (DailyMed)',DM+'fda/fdaDrugXsl.cfm?setid=c493e78b-afa3-4f74-8305-75e5f3817df0'],['Chợ Rẫy 2024, tr.53–54, 75–76, 87–88']],
+ cefixime:[['Tờ HDSD Cefixime (DailyMed)',DM+'fda/fdaDrugXsl.cfm?setid=b5a3c547-3bc7-4856-af9c-1bead294f5d9&type=display'],['Chợ Rẫy 2024, tr.53–54']],
+ tobramycin:[['Chợ Rẫy 2024, tr.140 (bảng chỉnh liều theo thận)'],['Tờ HDSD Tobramycin (DailyMed)',DM+'fda/fdaDrugXsl.cfm?setid=9a5cecd6-aa65-42d2-b15a-06b4fcebcc0f&type=display']],
+ rifampicin:[['Chợ Rẫy 2024, tr.58'],['Tờ HDSD Rifampin (DailyMed)',DM+'fda/fdaDrugXsl.cfm?setid=50f706f9-5003-4e15-bece-85b6213b1f5c&type=display']],
+ polymyxinb:[['Đồng thuận quốc tế polymyxin 2019 (Tsuji), liều dẫn theo bài tổng quan PMC9273835','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9273835/'],['Tờ HDSD Polymyxin B (DailyMed)',DM+'drugInfo.cfm?setid=132fe072-9c9a-4c56-9004-c27ee6a467ae']]};
+
 
 /* ---------- Nhóm thuốc ---------- */
 const CLASSES = [
- ['pen','Penicillin',['amoxicillin','amoxclav','ampicillin','ampsul','oxacillin','piptazo']],
- ['ceph','Cephalosporin',['cephalexin','cefazolin','cefuroxime','cefotaxime','ceftriaxone','ceftazidime','cefepime','cefsul','cza']],
+ ['pen','Penicillin',['amoxicillin','amoxclav','ampicillin','ampsul','oxacillin','dicloxacillin','piptazo']],
+ ['ceph','Cephalosporin',['cephalexin','cefazolin','cefuroxime','cefotaxime','ceftriaxone','ceftazidime','cefepime','cefsul','cza','cefpodoxime','cefdinir','cefixime']],
  ['carb','Carbapenem',['meropenem','imipenem','ertapenem']],
  ['mono','Monobactam',['aztreonam']],
  ['glyco','Glycopeptide',['vancomycin','teicoplanin']],
- ['ag','Aminoglycoside',['gentamicin','amikacin']],
+ ['ag','Aminoglycoside',['gentamicin','tobramycin','amikacin']],
  ['fq','Fluoroquinolone',['ciprofloxacin','levofloxacin','moxifloxacin']],
  ['mac','Macrolide',['azithromycin','clarithromycin']],
  ['tet','Tetracycline / glycylcycline',['doxycycline','tigecycline']],
  ['oxa','Oxazolidinone',['linezolid']],
- ['other','Các nhóm khác',['metronidazole','clindamycin','colistin','daptomycin','cotrimoxazole','fosfomycin','nitrofurantoin']]
+ ['other','Các nhóm khác',['metronidazole','clindamycin','colistin','polymyxinb','daptomycin','cotrimoxazole','fosfomycin','nitrofurantoin','rifampicin']]
 ];
 
 /* ---------- Phổ kháng khuẩn (so sánh) ---------- */
@@ -1498,7 +1555,8 @@ const SPEC = {
  vancomycin:'++++------',teicoplanin:'++++------',gentamicin:'±--±+±+±--',amikacin:'±---+++±--',
  ciprofloxacin:'±-±-+-+±-±',levofloxacin:'±-+-+-±±-+',moxifloxacin:'+-+-+--±±+',azithromycin:'±-±------+',clarithromycin:'±-±------+',
  doxycycline:'±±±-±--±-+',tigecycline:'++++++-±++',linezolid:'++++------',metronidazole:'--------+-',clindamycin:'+±+-----+-',
- colistin:'----++++--',daptomycin:'++++------',cotrimoxazole:'++±-±-----',fosfomycin:'±--+++----',nitrofurantoin:'±--+±+----'
+ colistin:'----++++--',daptomycin:'++++------',cotrimoxazole:'++±-±-----',fosfomycin:'±--+++----',nitrofurantoin:'±--+±+----',
+ dicloxacillin:'+-+-------',cefpodoxime:'+-+-+-----',cefdinir:'+-+-±-----',cefixime:'--+-+-----',tobramycin:'±---+±+±--',rifampicin:'++±-------',polymyxinb:'----++++--'
 };
 
 /* ---------- Thấm mô, thai kỳ, suy gan ---------- */
@@ -1540,7 +1598,14 @@ const DRUGX = {
  daptomycin:{pen:'Máu, van tim, xương, mô mềm tốt; bị surfactant bất hoạt (không dùng cho viêm phổi).',pg:'c',hp:'Không cần chỉnh liều (Child-Pugh A–B).'},
  cotrimoxazole:{pen:'Tốt: nước tiểu, tuyến tiền liệt, DNT, xương, mô mềm; uống sinh khả dụng ~90–100%.',pg:'x',hp:'Thận trọng; tránh khi suy gan nặng.'},
  fosfomycin:{pen:'Đường uống: chỉ nồng độ niệu bàng quang. Đường TM: mô rộng.',pg:'ok',hp:'Không cần chỉnh liều.'},
- nitrofurantoin:{pen:'Chỉ đạt nồng độ trong nước tiểu bàng quang; không đạt nồng độ mô thận, máu.',pg:'c',hp:'Tránh khi suy gan/tiền sử viêm gan do thuốc.'}
+ nitrofurantoin:{pen:'Chỉ đạt nồng độ trong nước tiểu bàng quang; không đạt nồng độ mô thận, máu.',pg:'c',hp:'Tránh khi suy gan/tiền sử viêm gan do thuốc.'},
+ dicloxacillin:{pen:'Đạt nồng độ điều trị ở dịch màng phổi, mật, nước ối; DNT không đáng kể.',pg:'ok',hp:'Thận trọng: nhóm này có thể gây viêm gan ứ mật; theo dõi men gan khi dùng kéo dài.'},
+ cefpodoxime:{pen:'Mô phổi tốt; DNT chưa có dữ liệu đầy đủ.',pg:'ok',hp:'Không cần chỉnh liều (xơ gan).'},
+ cefdinir:{pg:'ok',hp:'Không cần chỉnh liều (chưa có nghiên cứu riêng, theo tờ HDSD).'},
+ cefixime:{pg:'ok',hp:'Không cần chỉnh theo dữ liệu hiện có; nguồn đã tra không nêu riêng.'},
+ tobramycin:{pen:'Nước tiểu rất tốt; phổi, DNT, ổ áp xe kém (đặc điểm chung của nhóm).',pg:'x',hp:'Tránh ở xơ gan (nguy cơ hội chứng gan thận).'},
+ rifampicin:{pg:'c',hp:'Chỉ dùng khi thật cần, theo dõi men gan trước điều trị và mỗi 2–4 tuần; ngừng khi tổn thương gan nặng lên.'},
+ polymyxinb:{pen:'Nồng độ trong nước tiểu thấp (nhiễm khuẩn tiết niệu ưu tiên colistin); DNT kém.',pg:'c',hp:'Chưa có dữ liệu chỉnh liều trong nguồn đã tra.'}
 };
 const PG_TXT = {ok:['Thường dùng được','Dữ liệu an toàn tương đối, dùng khi có chỉ định.'],c:['Thận trọng','Dữ liệu hạn chế hoặc có lưu ý theo tam cá nguyệt; chỉ dùng khi lợi ích vượt nguy cơ.'],x:['Tránh dùng','Có nguy cơ cho thai; chỉ dùng khi không có lựa chọn khác, sau hội chẩn.']};
 const PG_NOTE = {metronidazole:'Tránh nếu có thể trong 3 tháng đầu.',nitrofurantoin:'Tránh gần đủ tháng (≥36 tuần) và khi chuyển dạ.',cotrimoxazole:'Tránh 3 tháng đầu (kháng folate) và gần đủ tháng (vàng da nhân).',vancomycin:'Theo dõi nồng độ; cân nhắc độc thận/tai.',doxycycline:'Chống chỉ định sau tuần 15 (răng, xương thai nhi).'};
@@ -1783,7 +1848,7 @@ SCORE_FOR['abd-abscess']=['sofa','news2'];SCORE_FOR.peritonitis=['sofa'];SCORE_F
 /* ABX PRO 2026 – ứng dụng */
 (function(){
 'use strict';
-const UPDATED='24/11/2026';
+const UPDATED='23/12/2026';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
@@ -1809,6 +1874,7 @@ const fCount=()=>FLT.filter(f=>fOn(f[0])).length;
 
 /* ---------- nhận diện thuốc trong văn bản ---------- */
 const KW=[];DRUGS.forEach(d=>d.kw.forEach(k=>KW.push([k.toLowerCase(),d.id])));KW.sort((a,b)=>b[0].length-a[0].length);
+const drugSrcHTML=id=>DRUG_SRC[id]?'<p class="ind"><b>Nguồn của thuốc này:</b> '+DRUG_SRC[id].map(s=>s[1]?'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>':esc(s[0])).join('; ')+'. <span class="badge b-warn">Chờ thẩm định chuyên môn</span></p>':'';
 function findDrugs(text){
  const low=String(text).toLowerCase()+' ';const taken=new Array(low.length).fill(false);const hits=[];
  KW.forEach(([k,id])=>{let i=0;while((i=low.indexOf(k,i))!==-1){let free=true;for(let j=i;j<i+k.length;j++)if(taken[j]){free=false;break;}
@@ -1835,10 +1901,11 @@ function warnings(ids){
   else if(rsx==='cg'){const cl=crclState().crcl;const b=band(d,cl);if(b!==d.renal[0]){needAdj=true;add('warn',d.n+' – CrCl '+fmt(cl,0)+' mL/phút: '+b[2]+'.');}}
   else if(!rsx&&(fOn('renal')||fOn('hd'))&&d.renal.length>1){needAdj=true;add('warn',d.n+': cần chỉnh liều theo CrCl/lọc máu – mở Tính liều.');}
   if((needAdj||(!rsx&&(fOn('renal')||fOn('hd'))))&&f.includes('neph'))add('crit',d.n+': độc thận – tránh nếu có lựa chọn khác, theo dõi creatinin/nồng độ thuốc.');
-  if(fOn('cirr')&&f.includes('neph')&&/micin|amikacin|colistin/.test(id))add('crit',d.n+': tránh aminoglycoside/polymyxin ở xơ gan (nguy cơ hội chứng gan thận).');
+  if(fOn('cirr')&&f.includes('neph')&&/micin|amikacin|colistin|tobramycin|polymyxinb/.test(id))add('crit',d.n+': tránh aminoglycoside/polymyxin ở xơ gan (nguy cơ hội chứng gan thận).');
   if((fOn('hepatic')||fOn('cirr'))&&f.includes('hep'))add('warn',d.n+': lưu ý độc tính gan/ đào thải qua gan mật – theo dõi men gan, chỉnh liều khi suy gan nặng.');
   if(fOn('qt')&&f.includes('qt'))add('crit',d.n+': kéo dài QT – kiểm tra ECG, K+, Mg2+, thuốc phối hợp.');
   const acT=(S.rf||{}).ac;if(fOn('anticoag')&&f.includes('anticoag')&&(!acT||acT==='vka'||acT==='unk'))add('warn',d.n+': tương tác thuốc chống đông (tăng INR/chảy máu) – theo dõi INR/ chảy máu, kiểm tra DOAC.');
+  if(fOn('anticoag')&&id==='rifampicin')add('crit',d.n+': cảm ứng enzym mạnh – GIẢM tác dụng thuốc chống đông (INR giảm với warfarin, giảm nồng độ DOAC), nguy cơ huyết khối. Hội chẩn trước khi phối hợp.');
   if(fOn('anticoag')&&acT==='doac'&&id==='clarithromycin')add('warn',d.n+': ức chế P-gp/CYP3A4 – tăng nồng độ DOAC, tăng nguy cơ chảy máu; theo dõi sát hoặc chọn kháng sinh khác (EHRA 2021).');
   if(fOn('dm')&&f.includes('glyc'))add('warn',d.n+': rối loạn đường huyết (hạ/tăng) ở bệnh nhân ĐTĐ.');
   if(fOn('hf')&&d.inf&&d.inf.vol&&d.inf.vol[0]>=250)add('warn',d.n+': thể tích dịch pha lớn ('+d.inf.vol[0]+' mL/liều) – cân nhắc nồng độ đậm đặc hơn hoặc đường trung tâm ở suy tim/quá tải dịch.');
@@ -1880,7 +1947,7 @@ function _v2_shell(html){
 const badgeV=dz=>dz.part?'<span class="badge b-warn">Đối chiếu một phần trực tuyến ('+UPDATED+') · cần thẩm định</span>':'<span class="badge b-hi">Soạn theo hướng dẫn · chưa kiểm chứng trực tuyến · cần thẩm định</span>';
 
 /* ---------- TRANG CHỦ ---------- */
-const TOOLS=[['drugs','Thư viện kháng sinh','38 thuốc theo nhóm, AWaRe'],['spectrum','So sánh phổ kháng khuẩn','Bảng phổ 38 thuốc'],['dose','Tính & hiệu chỉnh liều','CrCl, eGFR, gan, lọc máu'],['prep','Pha và truyền','Số lọ, nồng độ, mL/giờ'],['scores','Thang điểm mức độ nặng','CURB-65, PSI, SOFA, NEWS2…'],['mdr','Vi khuẩn đa kháng','MRSA, ESBL, CRE, CRAB…'],['sepsis','Hồi sức nhiễm khuẩn huyết','Quy trình + vận mạch'],['hospital','Dữ liệu bệnh viện','Danh mục thuốc, kháng sinh đồ'],['sources','Nguồn tài liệu','Năm, đường dẫn, mức xác minh']];
+const TOOLS=[['drugs','Thư viện kháng sinh',DRUGS.length+' thuốc theo nhóm, AWaRe'],['spectrum','So sánh phổ kháng khuẩn','Bảng phổ '+DRUGS.length+' thuốc'],['dose','Tính & hiệu chỉnh liều','CrCl, eGFR, gan, lọc máu'],['prep','Pha và truyền','Số lọ, nồng độ, mL/giờ'],['scores','Thang điểm mức độ nặng','CURB-65, PSI, SOFA, NEWS2…'],['mdr','Vi khuẩn đa kháng','MRSA, ESBL, CRE, CRAB…'],['sepsis','Hồi sức nhiễm khuẩn huyết','Quy trình + vận mạch'],['hospital','Dữ liệu bệnh viện','Danh mục thuốc, kháng sinh đồ'],['sources','Nguồn tài liệu','Năm, đường dẫn, mức xác minh']];
 function _v2_home(){
  const favs=S.fav.filter(id=>DZ[id]);
  let h='<section class="hero"><div class="eyebrow">Kháng sinh lâm sàng · '+(S.mode==='deep'?'Học chuyên sâu':'Tra cứu nhanh')+'</div><h1>ABX PRO 2026</h1><p class="lead">Chọn bệnh → Mức độ nặng → Nguy cơ kháng thuốc → Đặc điểm bệnh nhân → Phác đồ → Theo dõi</p>'+
@@ -2170,7 +2237,7 @@ function drug(id){
  ['Chống chỉ định',bullets(d.ci)],['Tác dụng phụ',bullets(d.ae)],['Tương tác thuốc',bullets(d.ix)],['Khả năng thấm vào các mô',bullets(x.pen||'Chưa có dữ liệu.')],
  ['Lưu ý khi sử dụng',(pg?'<div class="alert '+(x.pg==='x'?'crit':x.pg==='c'?'warn':'ok')+'"><b>Thai kỳ: '+pg[0]+'.</b> '+pg[1]+(PG_NOTE[id]?' '+PG_NOTE[id]:'')+'</div>':'')+(fl.length?'<p class="mt0">Cảnh báo: '+fl.map(f=>FLN[f]).join(', ')+'.</p>':'')]];
  h+=sec.map((s,i)=>'<details class="acc"'+(i<3||S.mode==='deep'?' open':'')+'><summary>'+esc(s[0])+'</summary><div class="in">'+s[1]+'</div></details>').join('');
- h+='<p class="muted">Nguồn: tờ hướng dẫn sử dụng chính thức, ASHP/IDSA (vancomycin 2020), đồng thuận polymyxin 2019, WHO AWaRe 2023. Trạng thái: chưa kiểm chứng trực tuyến từng chế phẩm – cần dược sĩ lâm sàng thẩm định.</p>';
+ h+=drugSrcHTML(id);h+='<p class="muted">Nguồn: tờ hướng dẫn sử dụng chính thức, ASHP/IDSA (vancomycin 2020), đồng thuận polymyxin 2019, WHO AWaRe 2023. Trạng thái: chưa kiểm chứng trực tuyến từng chế phẩm – cần dược sĩ lâm sàng thẩm định.</p>';
  shell(h);
 }
 function spectrum(){
@@ -2224,7 +2291,7 @@ function doseCalc(d,r){
  const o=[];const c=d.calc||{};const p=S.pt;
  const wBasis=c.basis==='adj'&&r.abw&&r.w>1.2*r.ibw?r.abw:c.basis==='ibw'&&r.ibw?r.ibw:r.w;
  const wLbl=c.basis==='adj'&&r.abw&&r.w>1.2*r.ibw?'cân nặng điều chỉnh '+fmt(r.abw,1)+' kg':'cân nặng thực '+fmt(r.w,1)+' kg';
- const round=d.id==='vancomycin'?250:(d.id==='amikacin'?25:(d.id==='gentamicin'?10:(d.id==='teicoplanin'?50:(d.id==='daptomycin'?50:10))));
+ const round=d.id==='vancomycin'?250:(d.id==='amikacin'?25:(d.id==='polymyxinb'?5:d.id==='gentamicin'?10:(d.id==='teicoplanin'?50:(d.id==='daptomycin'?50:10))));
  if(c.special==='colistin'){
   const bw=Math.min(r.w||0,r.ibw||r.w||0);
   if(bw>0){let ld=Math.min(300,2.5*2*bw);o.push(['Liều nạp',fmt(ld)+' mg CBA ≈ '+fmt(ld/33,1)+' MIU','Công thức đồng thuận 2019: Css 2,5 mg/L × 2,0 × cân nặng ('+fmt(bw,1)+' kg, lấy thấp hơn giữa IBW và thực), tối đa 300 mg CBA.']);}
@@ -2737,7 +2804,7 @@ function tabAbx(id,c){
 }
 
 /* ================= v4: GIAO DIỆN ĐỒNG BỘ PHÂN HỆ NỘI TỔNG HỢP – THEME KHÁNG SINH (navy) ================= */
-const VER='4.7.0';
+const VER='4.8.0';
 const SV=(p,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const IC={
  menu:SV('<path d="M4 6h16M4 12h16M4 18h16"/>'),search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),x:SV('<path d="M18 6 6 18M6 6l12 12"/>'),
@@ -3931,7 +3998,7 @@ function lecBind(id,host){
  });}
 
 /* ---- bảng thuốc đủ 30 mục (thêm vào thẻ thuốc, không thay dữ liệu cũ) ---- */
-const LEC_MECH=[[/Carbapenem|Penicillin|Cephalosporin|Monobactam/,'β-lactam: gắn protein gắn penicillin (PBP), ức chế tổng hợp vách tế bào – diệt khuẩn phụ thuộc thời gian (%T>MIC).'],[/Glycopeptid/,'Gắn D-Ala-D-Ala, ức chế tổng hợp peptidoglycan; diệt khuẩn chậm, chỉ Gram dương.'],[/Lipopeptid/,'Gắn màng tế bào phụ thuộc calci, khử cực màng – diệt khuẩn phụ thuộc nồng độ; bị surfactant bất hoạt (không dùng cho viêm phổi).'],[/Aminoglycoside/,'Gắn tiểu đơn vị 30S, sai lệch tổng hợp protein – diệt khuẩn phụ thuộc nồng độ, có tác dụng hậu kháng sinh.'],[/Fluoroquinolon/,'Ức chế DNA gyrase và topoisomerase IV – diệt khuẩn phụ thuộc nồng độ.'],[/Macrolid/,'Gắn tiểu đơn vị 50S, ức chế tổng hợp protein – kìm khuẩn.'],[/Tetracyclin|Glycylcyclin/,'Gắn tiểu đơn vị 30S, ức chế gắn aminoacyl-tRNA – kìm khuẩn.'],[/Oxazolidinon/,'Gắn 23S rRNA của 50S, ức chế khởi đầu dịch mã – kìm khuẩn với tụ cầu, enterococcus.'],[/Lincosamid/,'Gắn tiểu đơn vị 50S – kìm khuẩn; ức chế sinh độc tố.'],[/Nitroimidazol/,'Khử thành chất trung gian gây tổn thương DNA ở vi khuẩn kỵ khí – diệt khuẩn.'],[/Polymyxin/,'Gắn lipid A, phá vỡ màng ngoài vi khuẩn Gram âm – diệt khuẩn.'],[/Sulfonamid/,'Ức chế tuần tự tổng hợp folate (dihydropteroate synthase và dihydrofolate reductase).'],[/Phosphonic/,'Ức chế enzym MurA, bước đầu tổng hợp peptidoglycan.'],[/Nitrofuran/,'Khử thành chất trung gian gây tổn thương DNA, ribosome – chỉ đạt nồng độ trong nước tiểu.']];
+const LEC_MECH=[[/Rifamycin/,'Ức chế RNA polymerase phụ thuộc DNA của vi khuẩn – diệt khuẩn; kháng thuốc nhanh nếu dùng đơn độc.'],[/Carbapenem|Penicillin|Cephalosporin|Monobactam/,'β-lactam: gắn protein gắn penicillin (PBP), ức chế tổng hợp vách tế bào – diệt khuẩn phụ thuộc thời gian (%T>MIC).'],[/Glycopeptid/,'Gắn D-Ala-D-Ala, ức chế tổng hợp peptidoglycan; diệt khuẩn chậm, chỉ Gram dương.'],[/Lipopeptid/,'Gắn màng tế bào phụ thuộc calci, khử cực màng – diệt khuẩn phụ thuộc nồng độ; bị surfactant bất hoạt (không dùng cho viêm phổi).'],[/Aminoglycoside/,'Gắn tiểu đơn vị 30S, sai lệch tổng hợp protein – diệt khuẩn phụ thuộc nồng độ, có tác dụng hậu kháng sinh.'],[/Fluoroquinolon/,'Ức chế DNA gyrase và topoisomerase IV – diệt khuẩn phụ thuộc nồng độ.'],[/Macrolid/,'Gắn tiểu đơn vị 50S, ức chế tổng hợp protein – kìm khuẩn.'],[/Tetracyclin|Glycylcyclin/,'Gắn tiểu đơn vị 30S, ức chế gắn aminoacyl-tRNA – kìm khuẩn.'],[/Oxazolidinon/,'Gắn 23S rRNA của 50S, ức chế khởi đầu dịch mã – kìm khuẩn với tụ cầu, enterococcus.'],[/Lincosamid/,'Gắn tiểu đơn vị 50S – kìm khuẩn; ức chế sinh độc tố.'],[/Nitroimidazol/,'Khử thành chất trung gian gây tổn thương DNA ở vi khuẩn kỵ khí – diệt khuẩn.'],[/Polymyxin/,'Gắn lipid A, phá vỡ màng ngoài vi khuẩn Gram âm – diệt khuẩn.'],[/Sulfonamid/,'Ức chế tuần tự tổng hợp folate (dihydropteroate synthase và dihydrofolate reductase).'],[/Phosphonic/,'Ức chế enzym MurA, bước đầu tổng hợp peptidoglycan.'],[/Nitrofuran/,'Khử thành chất trung gian gây tổn thương DNA, ribosome – chỉ đạt nồng độ trong nước tiểu.']];
 function lec30HTML(id){const d=DRUG_BY_ID[id];if(!d)return '';const x=DRUGX[id]||{};const NA='<span class="muted">Chưa có dữ liệu đã xác minh</span>';
  const mech=(LEC_MECH.find(m=>m[0].test(d.cls))||[0,null])[1];
  const sp=SPEC[id];const no=sp?SPEC_ORG.filter((o,i)=>sp[i]==='-'):[];
@@ -3940,7 +4007,7 @@ function lec30HTML(id){const d=DRUG_BY_ID[id];if(!d)return '';const x=DRUGX[id]|
  const pg=x.pg?PG_TXT[x.pg]:null;
  const tox=(d.fl||[]).filter(f=>FLN[f]).map(f=>FLN[f]).join(', ');
  const R=[['Tên hoạt chất',esc(d.n)],['Nhóm kháng sinh',esc(d.cls)+' · WHO AWaRe: '+AWN[d.aw]],['Cơ chế tác dụng',mech?esc(mech):NA],['Phổ kháng khuẩn',esc(d.sp)],['Tác nhân không được bao phủ',no.length?esc(no.join(', '))+' <small class="muted">(theo bảng phổ của ứng dụng)</small>':NA],['Dạng bào chế và hàm lượng',prods.length?prods.map(p=>esc(p.brand+' – '+p.packs.map(k=>k.form).join(', '))).join('<br>')+' <small class="muted">(chế phẩm đã xác minh tờ HDSD)</small>':NA],['Chỉ định',esc(d.ind)],['Chống chỉ định',esc(d.ci)],['Liều thông thường',esc(d.dose)],['Liều nhiễm khuẩn nặng',esc(d.sev)],['Liều nạp',esc(ld)],['Liều duy trì',esc(d.dose)],['Liều tối đa',esc(d.max)],['Đường dùng',esc(d.route)],['Khoảng cách liều','Ghi trong liều thông thường/nặng (mục 9–10)'],['Cách pha theo chế phẩm',prods.length?pxBtnHTML(id):(d.inf?esc(d.inf.recon):esc(d.prep||'')||NA)],['Dung môi tương thích',d.inf?esc(d.inf.dils):NA],['Thời gian truyền',d.inf?d.inf.t+' phút'+(d.inf.ext&&d.inf.ext!=='—'?'; truyền kéo dài: '+esc(d.inf.ext):''):NA],['Độ ổn định sau pha',d.inf&&d.inf.stab?esc(d.inf.stab):NA],['Chỉnh liều theo thận',d.renal.map(b=>'CrCl '+(b[1]>=9999?'≥'+b[0]:b[0]+'–'+b[1])+': '+esc(b[2])).join('<br>')],['Chỉnh liều theo gan',x.hp?esc(x.hp):NA],['Lọc máu ngắt quãng',esc(d.hd)],['Lọc máu liên tục',esc(d.crrt)],['Tác dụng không mong muốn',esc(d.ae)],['Tương tác thuốc',esc(d.ix)],['Theo dõi độc tính',tox?esc(tox):'Theo tác dụng không mong muốn (mục 24)'],['Theo dõi nồng độ thuốc (TDM)',esc(d.tdm)],['Khả năng chuyển đường uống',/uống/i.test(d.route)?'Có dạng uống ('+esc(d.route)+') – kiểm tra sinh khả dụng và chỉ định':'Không có dạng uống trong dữ liệu ('+esc(d.route)+')'],['Thai kỳ và cho con bú',(pg?'Thai kỳ: '+esc(pg[0])+(PG_NOTE[id]?'. '+esc(PG_NOTE[id]):''):'Thai kỳ: chưa có dữ liệu')+'. Cho con bú: '+NA],['Nguồn tài liệu','Tờ hướng dẫn sử dụng chính thức, ASHP/IDSA (vancomycin 2020), đồng thuận polymyxin 2019, WHO AWaRe 2023; tờ HDSD chế phẩm do người dùng cung cấp. Cần dược sĩ lâm sàng thẩm định.']];
- return '<details class="more"><summary>Bảng tra đủ 30 mục</summary><div class="tw"><table class="rt"><tbody>'+R.map((r,i)=>'<tr><td data-l="'+(i+1)+'. '+esc(r[0])+'"><b class="lec30k">'+(i+1)+'. '+esc(r[0])+'</b><div>'+r[1]+'</div></td></tr>').join('')+'</tbody></table></div></details>';}
+ return drugSrcHTML(id)+'<details class="more"><summary>Bảng tra đủ 30 mục</summary><div class="tw"><table class="rt"><tbody>'+R.map((r,i)=>'<tr><td data-l="'+(i+1)+'. '+esc(r[0])+'"><b class="lec30k">'+(i+1)+'. '+esc(r[0])+'</b><div>'+r[1]+'</div></td></tr>').join('')+'</tbody></table></div></details>';}
 
 
 /* ===== Dữ liệu chép từ “Hướng dẫn sử dụng kháng sinh” – BV Chợ Rẫy 2024 ===== */
