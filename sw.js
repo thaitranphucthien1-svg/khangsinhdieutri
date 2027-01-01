@@ -1,5 +1,5 @@
-/* ABX PRO – 4.10.2: mở được khi không có mạng, tự lấy bản mới khi có mạng */
-const PRE='abx-',CACHE=PRE+'4.10.2';
+/* ABX PRO – 4.10.3: mở được khi không có mạng, tự lấy bản mới khi có mạng */
+const PRE='abx-',CACHE=PRE+'4.10.3';
 const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 /* chỉ xóa bản lưu cũ của chính ứng dụng này, không đụng ứng dụng khác cùng địa chỉ */
