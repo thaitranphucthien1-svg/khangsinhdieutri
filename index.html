@@ -2926,7 +2926,7 @@ function tabAbx(id,c){
 }
 
 /* ================= v4: GIAO DIỆN ĐỒNG BỘ PHÂN HỆ NỘI TỔNG HỢP – THEME KHÁNG SINH (navy) ================= */
-const VER='4.10.0';
+const VER='4.10.1';
 const SV=(p,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const IC={
  menu:SV('<path d="M4 6h16M4 12h16M4 18h16"/>'),search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),x:SV('<path d="M18 6 6 18M6 6l12 12"/>'),
@@ -4368,10 +4368,15 @@ window.__ABX={ptCalc,doseCalc,findDrugs,warnings,S,regimenText,missing:id=>missi
 })();
 
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{
- const had=!!navigator.serviceWorker.controller;let shown=false,last=Date.now();
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||shown)return;shown=true;const d=document.createElement('div');d.className='upd';d.setAttribute('role','status');d.innerHTML='<span><b>Đã có bản mới.</b> Bấm để cập nhật.</span><button class="ibtn pri" type="button">Cập nhật</button><button class="x" type="button" aria-label="Để sau">✕</button>';d.children[1].onclick=()=>location.reload();d.children[2].onclick=()=>d.remove();document.body.appendChild(d);});
- navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>300000){last=Date.now();r.update().catch(()=>{});}});}).catch(()=>{});
+<script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
+ const V='4.10.1',K='upd-abx',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
+  if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
+ ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));
+ try{const o=localStorage.getItem(K);if(o&&o!==V)bar('Đã cập nhật lên bản '+V,false);localStorage.setItem(K,V);}catch(e){}
+ sw.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;if(!touched)location.reload();else bar('Có bản mới. Bấm khi nhập xong.',true);});
+ sw.register('sw.js',{updateViaCache:'none'}).then(r=>{const u=()=>r.update().catch(()=>{});u();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>60000){last=Date.now();u();}});}).catch(()=>{});
 });</script>
 </body>
 </html>
