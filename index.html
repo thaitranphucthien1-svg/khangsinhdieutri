@@ -2927,7 +2927,7 @@ function tabAbx(id,c){
 }
 
 /* ================= v4: GIAO DIỆN ĐỒNG BỘ PHÂN HỆ NỘI TỔNG HỢP – THEME KHÁNG SINH (navy) ================= */
-const VER='4.10.5';
+const VER='4.10.6';
 const SV=(p,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const IC={
  menu:SV('<path d="M4 6h16M4 12h16M4 18h16"/>'),search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),x:SV('<path d="M18 6 6 18M6 6l12 12"/>'),
@@ -2968,7 +2968,7 @@ function layout(){
  '<div class="shell" id="shell"><aside class="side" id="side" aria-label="Danh mục"></aside><main class="main" id="main"></main><aside class="rp" id="rp" aria-label="Hỗ trợ quyết định"></aside></div>'+
  '<div class="scrim" id="scrim"></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Thông tin thuốc"><div class="box" id="mbox"></div></div>';
  // thanh nhóm
- $('#gbar').innerHTML='<a class="gpill em" href="#emergency" data-g="emergency">'+IC.flame+'Cấp cứu nhanh</a>'+ORGAN.map(g=>'<a class="gpill" href="#g-'+g.id+'" data-g="'+g.id+'" style="--c:'+g.c+'">'+IC[ORG_IC[g.id]]+'<span>'+esc(g.n)+'</span><small>'+(g.dz.length+g.ext.length)+'</small></a>').join('')+'<a class="gpill" href="#drugs" data-g="drugs">'+IC.pill+'<span>Thư viện kháng sinh</span></a><a class="gpill" href="#mdr" data-g="mdr">'+IC.micro+'<span>Vi khuẩn đa kháng</span></a>';
+ $('#gbar').innerHTML='<a class="gpill" href="https://thaitranphucthien1-svg.github.io/bomtiemdien/" target="_blank" rel="noopener" style="position:sticky;left:0;z-index:2;background:#0E6B73;color:#fff;border-color:#0E6B73;box-shadow:none;text-decoration:none" title="Mở máy tính bơm tiêm điện (cần mã truy cập)"><svg class="i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#fff"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></svg><span>Bơm tiêm điện</span></a><a class="gpill em" href="#emergency" data-g="emergency">'+IC.flame+'Cấp cứu nhanh</a>'+ORGAN.map(g=>'<a class="gpill" href="#g-'+g.id+'" data-g="'+g.id+'" style="--c:'+g.c+'">'+IC[ORG_IC[g.id]]+'<span>'+esc(g.n)+'</span><small>'+(g.dz.length+g.ext.length)+'</small></a>').join('')+'<a class="gpill" href="#drugs" data-g="drugs">'+IC.pill+'<span>Thư viện kháng sinh</span></a><a class="gpill" href="#mdr" data-g="mdr">'+IC.micro+'<span>Vi khuẩn đa kháng</span></a>';
  buildSide();
  // tìm kiếm
  const q=$('#q'),sr=document.querySelector('.sres');
@@ -3040,7 +3040,7 @@ function shell(html,opt){
  m.innerHTML=(opt.raw?html:'<section class="card page view">'+html+'</section>')+'<p class="credit">ABX Clinical Pro '+VER+' · Thiết kế và phát triển bởi <b>ThS. BS. Thái Trần Phúc Thiện</b></p><div class="disc">'+IC.info+'<span>Công cụ hỗ trợ học tập và tra cứu, không tự động kê đơn, không thay thế đánh giá lâm sàng. Dữ liệu cập nhật '+UPDATED+'; cần bác sĩ chuyên khoa nhiễm và dược sĩ lâm sàng thẩm định, đối chiếu kháng sinh đồ và danh mục thuốc bệnh viện. Không lưu thông tin định danh bệnh nhân.</span></div>';
  if(!opt.keep)scrollTo(0,0);
  const h=decodeURIComponent(location.hash.slice(1))||'home';
- document.querySelectorAll('.gpill').forEach(p=>{const g=p.dataset.g;const id=(h.match(/^d-(.+?)(--|$)/)||[])[1];const on=!!(h==='g-'+g||h===g||(id&&orgOf(id)&&orgOf(id).id===g));p.classList.toggle('on',on);if(on){p.setAttribute('aria-current','page');const b=$('#gbar');if(b._on!==g){b._on=g;b.scrollTo({left:p.offsetLeft-b.offsetLeft-14,behavior:S._keep?'auto':'smooth'});}}else p.removeAttribute('aria-current');});
+ document.querySelectorAll('.gpill').forEach(p=>{const g=p.dataset.g;const id=(h.match(/^d-(.+?)(--|$)/)||[])[1];const on=!!(h==='g-'+g||h===g||(id&&orgOf(id)&&orgOf(id).id===g));p.classList.toggle('on',on);if(on){p.setAttribute('aria-current','page');const b=$('#gbar');if(b._on!==g){b._on=g;b.scrollTo({left:p.offsetLeft-b.offsetLeft-14-(b.firstElementChild?b.firstElementChild.offsetWidth+8:0),behavior:S._keep?'auto':'smooth'});}}else p.removeAttribute('aria-current');});
  if(h==='home'){const b=$('#gbar');b._on=null;b.scrollLeft=0;}
  sideList();renderSide();drawer(false);closeModal();
 }
@@ -4261,7 +4261,7 @@ const CR={
 };
 /* bài dùng chung bảng của bài khác, hoặc sách không có phác đồ riêng */
 const CR_ALIAS={'cied-pocket':['cied','Sách không tách riêng nhiễm khuẩn túi máy tạo nhịp – áp dụng bảng chung “Nhiễm khuẩn máy tạo nhịp” (4.4.3.2).'],peritonitis:['bsi-gi','Sách không có bảng riêng cho viêm phúc mạc thứ phát; bảng sau thuộc mục Nhiễm khuẩn huyết (4.12), dòng “Nhiễm khuẩn huyết từ ổ bụng hoặc vùng chậu (viêm phúc mạc thứ phát…)”, áp dụng cho bệnh nhân nặng, đe dọa tính mạng.'],'septic-shock':['bsi-unknown','Sách không có bảng riêng cho sốc nhiễm khuẩn; mục Nhiễm khuẩn huyết (4.12) ghi các phác đồ theo đường vào cho “tình trạng bệnh nhân nặng, đe dọa tính mạng: nhiễm khuẩn huyết/sốc nhiễm khuẩn”. Chọn theo ổ nhiễm: xem thêm các bài NKH nguồn gốc hô hấp, tiêu hóa, tiết niệu, da – mô mềm.']};
-const CR_NONE={ssi:'Sách không có phác đồ điều trị riêng cho nhiễm khuẩn vết mổ (mục 4.10.5 “Nhiễm khuẩn vết thương” chỉ gồm vết thương do súc vật cắn, bệnh mèo quào, vết thương phơi nhiễm nước mặn/nước ngọt; Chương 8 là kháng sinh dự phòng phẫu thuật). Tham khảo bảng phân tầng nguy cơ SSTI (tr.86) và các dòng tương ứng của 4.10.2.',pressure:'Sách không có phác đồ riêng cho nhiễm trùng vết loét tì đè. Tham khảo bảng phân tầng nguy cơ SSTI (tr.86).'};
+const CR_NONE={ssi:'Sách không có phác đồ điều trị riêng cho nhiễm khuẩn vết mổ (mục 4.10.6 “Nhiễm khuẩn vết thương” chỉ gồm vết thương do súc vật cắn, bệnh mèo quào, vết thương phơi nhiễm nước mặn/nước ngọt; Chương 8 là kháng sinh dự phòng phẫu thuật). Tham khảo bảng phân tầng nguy cơ SSTI (tr.86) và các dòng tương ứng của 4.10.2.',pressure:'Sách không có phác đồ riêng cho nhiễm trùng vết loét tì đè. Tham khảo bảng phân tầng nguy cơ SSTI (tr.86).'};
 
 
 /* ---------- v4.7 Phác đồ Bệnh viện Chợ Rẫy 2024 (mục 10, 24, 25) ---------- */
@@ -4371,7 +4371,7 @@ window.__ABX={ptCalc,doseCalc,findDrugs,warnings,S,regimenText,missing:id=>missi
 </script>
 <script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
- const V='4.10.5',K='upd-abx',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const V='4.10.6',K='upd-abx',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
  const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
   if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
  ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));
