@@ -2013,7 +2013,8 @@ const inForm=id=>!S.form||S.form.includes(id);
 function warnings(ids){
  const w=[];const add=(lv,t)=>w.push([lv,t]);
  ids.forEach(id=>{const d=DRUG_BY_ID[id];if(!d)return;const f=d.fl;
-  if(fOn('anaph')&&f.includes('bl'))add('crit',d.n+': β-lactam – bệnh nhân có tiền sử phản vệ β-lactam. Chọn phác đồ thay thế, hội chẩn dị ứng.');
+  if(fOn('anaph')&&f.includes('bl')&&id!=='aztreonam')add('crit',d.n+': β-lactam – bệnh nhân có tiền sử phản vệ β-lactam. Chọn phác đồ thay thế, hội chẩn dị ứng.');
+  else if(fOn('anaph')&&id==='aztreonam')add('info',d.n+': monobactam – KHÔNG có dị ứng chéo với penicillin/carbapenem, dùng được khi phản vệ β-lactam (đây là thuốc thay thế trong phác đồ). Chỉ tránh khi dị ứng ceftazidime (giống chuỗi bên).');
   else if(fOn('penal')&&f.includes('pen'))add('crit',d.n+': thuộc nhóm penicillin – bệnh nhân dị ứng penicillin.');
   else if(fOn('penal')&&(f.includes('ceph')||f.includes('carb')))add('warn',d.n+': nguy cơ dị ứng chéo thấp nếu phản ứng penicillin không nặng; theo dõi sát liều đầu.');
   const rsx=S.ans.renal?renalState():null;let needAdj=false;
@@ -2926,7 +2927,7 @@ function tabAbx(id,c){
 }
 
 /* ================= v4: GIAO DIỆN ĐỒNG BỘ PHÂN HỆ NỘI TỔNG HỢP – THEME KHÁNG SINH (navy) ================= */
-const VER='4.10.3';
+const VER='4.10.4';
 const SV=(p,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const IC={
  menu:SV('<path d="M4 6h16M4 12h16M4 18h16"/>'),search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),x:SV('<path d="M18 6 6 18M6 6l12 12"/>'),
@@ -4260,7 +4261,7 @@ const CR={
 };
 /* bài dùng chung bảng của bài khác, hoặc sách không có phác đồ riêng */
 const CR_ALIAS={'cied-pocket':['cied','Sách không tách riêng nhiễm khuẩn túi máy tạo nhịp – áp dụng bảng chung “Nhiễm khuẩn máy tạo nhịp” (4.4.3.2).'],peritonitis:['bsi-gi','Sách không có bảng riêng cho viêm phúc mạc thứ phát; bảng sau thuộc mục Nhiễm khuẩn huyết (4.12), dòng “Nhiễm khuẩn huyết từ ổ bụng hoặc vùng chậu (viêm phúc mạc thứ phát…)”, áp dụng cho bệnh nhân nặng, đe dọa tính mạng.'],'septic-shock':['bsi-unknown','Sách không có bảng riêng cho sốc nhiễm khuẩn; mục Nhiễm khuẩn huyết (4.12) ghi các phác đồ theo đường vào cho “tình trạng bệnh nhân nặng, đe dọa tính mạng: nhiễm khuẩn huyết/sốc nhiễm khuẩn”. Chọn theo ổ nhiễm: xem thêm các bài NKH nguồn gốc hô hấp, tiêu hóa, tiết niệu, da – mô mềm.']};
-const CR_NONE={ssi:'Sách không có phác đồ điều trị riêng cho nhiễm khuẩn vết mổ (mục 4.10.3 “Nhiễm khuẩn vết thương” chỉ gồm vết thương do súc vật cắn, bệnh mèo quào, vết thương phơi nhiễm nước mặn/nước ngọt; Chương 8 là kháng sinh dự phòng phẫu thuật). Tham khảo bảng phân tầng nguy cơ SSTI (tr.86) và các dòng tương ứng của 4.10.2.',pressure:'Sách không có phác đồ riêng cho nhiễm trùng vết loét tì đè. Tham khảo bảng phân tầng nguy cơ SSTI (tr.86).'};
+const CR_NONE={ssi:'Sách không có phác đồ điều trị riêng cho nhiễm khuẩn vết mổ (mục 4.10.4 “Nhiễm khuẩn vết thương” chỉ gồm vết thương do súc vật cắn, bệnh mèo quào, vết thương phơi nhiễm nước mặn/nước ngọt; Chương 8 là kháng sinh dự phòng phẫu thuật). Tham khảo bảng phân tầng nguy cơ SSTI (tr.86) và các dòng tương ứng của 4.10.2.',pressure:'Sách không có phác đồ riêng cho nhiễm trùng vết loét tì đè. Tham khảo bảng phân tầng nguy cơ SSTI (tr.86).'};
 
 
 /* ---------- v4.7 Phác đồ Bệnh viện Chợ Rẫy 2024 (mục 10, 24, 25) ---------- */
@@ -4370,7 +4371,7 @@ window.__ABX={ptCalc,doseCalc,findDrugs,warnings,S,regimenText,missing:id=>missi
 </script>
 <script>/* Tự cập nhật: có bản mới thì tự tải và mở lại; đang nhập dữ kiện thì chỉ hiện nút, không làm mất dữ liệu */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
- const V='4.10.3',K='upd-abx',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
+ const V='4.10.4',K='upd-abx',sw=navigator.serviceWorker,had=!!sw.controller;let touched=false,done=false,last=Date.now();
  const bar=(t,btn)=>{const d=document.createElement('div');d.setAttribute('role','status');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:99999;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#173B57;color:#fff;font:600 16px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:520px;margin:auto';const s=document.createElement('span');s.textContent=t;d.appendChild(s);
   if(btn){const b=document.createElement('button');b.type='button';b.textContent='Cập nhật';b.style.cssText='border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#173B57;font:700 16px system-ui,sans-serif';b.onclick=()=>location.reload();d.appendChild(b);}else setTimeout(()=>d.remove(),4000);document.body.appendChild(d);};
  ['input','change','click'].forEach(n=>document.addEventListener(n,e=>{if(e.isTrusted)touched=true;},true));
